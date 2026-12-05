@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="どのAIを使うかを判定する、AIの使い分け基準表 / A reference table for choosing which AI to use for each task.">
 <link rel="icon" href="data:,">
-<title>AIの使い分け基準表</title>
+<title>AIの使い分け基準表 | AI Tool Selection Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
@@ -79,6 +80,10 @@
       --jp-bg:#3d1a1a;
     }
   }
+  /* Language switch: show only the active language */
+  html[data-lang="en"] .ja{display:none!important}
+  html:not([data-lang="en"]) .en{display:none!important}
+
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -94,9 +99,17 @@
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px}
 
+  /* Top bar (language switch) */
+  .topbar{display:flex;justify-content:flex-end;padding-top:16px}
+  .lang-btn{
+    appearance:none;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+    padding:6px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;font-family:inherit;
+  }
+  .lang-btn:hover{border-color:var(--ink);color:var(--ink)}
+
   /* Header */
   .header{
-    padding:36px 0 8px;
+    padding:24px 0 8px;
     border-bottom:2px solid var(--ink);
     margin-bottom:0;
   }
@@ -114,7 +127,7 @@
     letter-spacing:.02em;
     margin:10px 0 12px;
   }
-  .header h1 span{color:var(--accent)}
+  .header h1 .accent{color:var(--accent)}
   .lead{
     max-width:680px;
     color:var(--ink-2);
@@ -179,7 +192,7 @@
   }
   @media(prefers-color-scheme: dark){.q-num{background:#141824;color:#fff}}
   .q-list strong{font-size:14px}
-  .q-list span{display:block;font-size:13px;opacity:.85;line-height:1.6}
+  .q-list div > span{display:block;font-size:13px;opacity:.85;line-height:1.6}
   .arrow{font-weight:900}
   .decision-side{display:grid;gap:12px}
   .mini-card{
@@ -303,7 +316,7 @@
   }
   .place.strong{border:2px solid var(--ink);background:var(--surface)}
   .place h3{margin:0 0 4px;font-size:16px;font-weight:900}
-  .place h3 span{font-size:12px;background:var(--ink);color:var(--bg);padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.05em}
+  .place h3 > .pill{font-size:12px;background:var(--ink);color:var(--bg);padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.05em}
   .place > p{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
   .checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .checklist li{
@@ -402,33 +415,42 @@
 <body>
 <div class="wrap">
 
+  <div class="topbar">
+    <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language / 言語を切り替え">English</button>
+  </div>
+
   <header class="header">
     <div class="header-top">
       <div>
         <div class="kicker">Reference — AI Tool Selection</div>
-        <h1>AIの使い分け<br>基準表<span>。</span></h1>
-        <p class="lead">「どのAIでやるか」で迷う時間をなくすための表です。ツールの優劣ではなく、<strong>タスクの性質</strong>で決めます。新しいタスクが来たら、まず「置き場所」を1つ決める — それがこの表の一番の目的です。</p>
+        <h1><span class="ja">AIの使い分け<br>基準表<span class="accent">。</span></span><span class="en">AI Tool<br>Selection Guide</span></h1>
+        <p class="lead"><span class="ja">「どのAIでやるか」で迷う時間をなくすための表です。ツールの優劣ではなく、<strong>タスクの性質</strong>で決めます。新しいタスクが来たら、まず「置き場所」を1つ決める — それがこの表の一番の目的です。</span><span class="en">This table helps you stop wondering "which AI should I use for this?" It decides by the <strong>nature of the task</strong>, not by which tool is better. When a new task comes in, first pick one "home" for it. That is the main purpose of this table.</span></p>
       </div>
       <div class="meta">
-        <strong>対象</strong> ChatGPT / Codex / Claude（チャット＋Code）<br>
+        <span class="ja"><strong>対象</strong> ChatGPT / Codex / Claude（チャット＋Code）<br>
         Antigravity / Gemini / Perplexity / Muse<br>
         <strong>代替AI</strong> §07 に Copilot / Cursor / Kiro ほか全9件<br>
         <strong>使い方</strong> 迷ったら上から順に見る<br>
-        2026年12月時点の使い方に基づく
+        2026年12月時点の使い方に基づく</span>
+        <span class="en"><strong>Covers</strong> ChatGPT / Codex / Claude (chat + Code)<br>
+        Antigravity / Gemini / Perplexity / Muse<br>
+        <strong>Alternatives</strong> §07: Copilot / Cursor / Kiro and 9 in total<br>
+        <strong>How to use</strong> If unsure, read from the top<br>
+        Based on usage as of December 2026</span>
       </div>
     </div>
     <div class="principle">
       <div class="principle-item">
-        <b>原則 1 — ホームを決める</b>
-        <p>1タスクにつき主担当は1つ。あちこちに分散させない。途中で変えるのは「型」が合わないと分かったときだけ。</p>
+        <b><span class="ja">原則 1 — ホームを決める</span><span class="en">Principle 1 — Pick a home</span></b>
+        <p><span class="ja">1タスクにつき主担当は1つ。あちこちに分散させない。途中で変えるのは「型」が合わないと分かったときだけ。</span><span class="en">One main home per task. Don't scatter it across tools. Change homes only when the format clearly doesn't fit.</span></p>
       </div>
       <div class="principle-item">
-        <b>原則 2 — 文脈が資産になるものは固定</b>
-        <p>記録が溜まるタスクは、毎回同じ場所へ。文脈がリセットされる場所では継続タスクをやらない。</p>
+        <b><span class="ja">原則 2 — 文脈が資産になるものは固定</span><span class="en">Principle 2 — Keep context-building tasks in one place</span></b>
+        <p><span class="ja">記録が溜まるタスクは、毎回同じ場所へ。文脈がリセットされる場所では継続タスクをやらない。</span><span class="en">For tasks that accumulate records, always use the same place. Don't run ongoing tasks where context resets.</span></p>
       </div>
       <div class="principle-item">
-        <b>原則 3 — 機密は外に出さない</b>
-        <p>研究データ・未公開情報はローカル優先。クラウドを使うなら、出す範囲を先に決める。</p>
+        <b><span class="ja">原則 3 — 機密は外に出さない</span><span class="en">Principle 3 — Keep confidential data in-house</span></b>
+        <p><span class="ja">研究データ・未公開情報はローカル優先。クラウドを使うなら、出す範囲を先に決める。</span><span class="en">Research data and unpublished information stay local first. If you use the cloud, decide in advance what you will share.</span></p>
       </div>
     </div>
   </header>
@@ -437,48 +459,48 @@
   <section class="section" id="decision">
     <div class="section-head">
       <span class="section-num">01</span>
-      <h2>30秒で決める</h2>
-      <p class="desc">上から順に当てはまるものを選ぶ。それだけで8割は決まります。</p>
+      <h2><span class="ja">30秒で決める</span><span class="en">Decide in 30 seconds</span></h2>
+      <p class="desc"><span class="ja">上から順に当てはまるものを選ぶ。それだけで8割は決まります。</span><span class="en">Go down the list and pick the first that applies. That alone settles about 80% of cases.</span></p>
     </div>
     <div class="decision">
       <div class="decision-main">
-        <h3>質問に上から答える</h3>
-        <p>「はい」が最初に出たところが、そのタスクのホームです。</p>
+        <h3><span class="ja">質問に上から答える</span><span class="en">Answer the questions from the top</span></h3>
+        <p><span class="ja">「はい」が最初に出たところが、そのタスクのホームです。</span><span class="en">The first "yes" you reach is the task's home.</span></p>
         <ol class="q-list">
           <li>
             <span class="q-num">1</span>
-            <div><strong>ファイルやリポジトリ全体を触る？</strong><span><span class="arrow">→</span> コーディングエージェント。手元で実行・テストまでなら Claude Code、クラウドでPR単位で任せるなら Codex、IDEで画面を見ながら作るなら Antigravity。</span></div>
+            <div><strong><span class="ja">ファイルやリポジトリ全体を触る？</span><span class="en">Do you work on files or a whole repository?</span></strong><span><span class="arrow">→</span> <span class="ja">コーディングエージェント。手元で実行・テストまでなら Claude Code、クラウドでPR単位で任せるなら Codex、IDEで画面を見ながら作るなら Antigravity。</span><span class="en">A coding agent. Claude Code if you run and test locally, Codex if you hand off PR-sized tasks in the cloud, Antigravity if you build while watching the screen in an IDE.</span></span></div>
           </li>
           <li>
             <span class="q-num">2</span>
-            <div><strong>出典付きで最新情報を調べたい？</strong><span><span class="arrow">→</span> Perplexity。検索と出典表示が一体で、事実確認の起点に最適。</span></div>
+            <div><strong><span class="ja">出典付きで最新情報を調べたい？</span><span class="en">Do you want up-to-date information with sources?</span></strong><span><span class="arrow">→</span> <span class="ja">Perplexity。検索と出典表示が一体で、事実確認の起点に最適。</span><span class="en">Perplexity. Search and source citations come together, making it the best starting point for fact-checking.</span></span></div>
           </li>
           <li>
             <span class="q-num">3</span>
-            <div><strong>長い資料・Google連携が要る？</strong><span><span class="arrow">→</span> Gemini。長文コンテキストと検索・ドライブ連携、大量資料の処理が強い。</span></div>
+            <div><strong><span class="ja">長い資料・Google連携が要る？</span><span class="en">Do you need long documents or Google integration?</span></strong><span><span class="arrow">→</span> <span class="ja">Gemini。長文コンテキストと検索・ドライブ連携、大量資料の処理が強い。</span><span class="en">Gemini. Strong at long context, search and Drive integration, and processing large volumes of material.</span></span></div>
           </li>
           <li>
             <span class="q-num">4</span>
-            <div><strong>予定・メール・生活の文脈とつながる？ 何日も続く？</strong><span><span class="arrow">→</span> Muse の専用スレッド。文脈と記録がここに溜まる。</span></div>
+            <div><strong><span class="ja">予定・メール・生活の文脈とつながる？ 何日も続く？</span><span class="en">Does it connect to your schedule, email or daily life? Will it last for days?</span></strong><span><span class="arrow">→</span> <span class="ja">Muse の専用スレッド。文脈と記録がここに溜まる。</span><span class="en">A dedicated Muse thread. Context and records accumulate there.</span></span></div>
           </li>
           <li>
             <span class="q-num">5</span>
-            <div><strong>どれでもない。素早く相談・壁打ち・画像が欲しい</strong><span><span class="arrow">→</span> ChatGPT。汎用相談の第一候補。</span></div>
+            <div><strong><span class="ja">どれでもない。素早く相談・壁打ち・画像が欲しい</span><span class="en">None of the above. I want quick consultation, brainstorming or images.</span></strong><span><span class="arrow">→</span> <span class="ja">ChatGPT。汎用相談の第一候補。</span><span class="en">ChatGPT. The first choice for general consultation.</span></span></div>
           </li>
         </ol>
       </div>
       <div class="decision-side">
         <div class="mini-card highlight">
-          <h4>迷ったときの合言葉</h4>
-          <p><strong>「続くか？ 溜まるか？ 混ざると困るか？」</strong><br>1つでも当てはまれば、その場限りで終わらせず、専用の置き場所を作る。逆に、どれも当てはまらなければメインの会話で十分です。</p>
+          <h4><span class="ja">迷ったときの合言葉</span><span class="en">A rule of thumb when in doubt</span></h4>
+          <p><span class="ja"><strong>「続くか？ 溜まるか？ 混ざると困るか？」</strong><br>1つでも当てはまれば、その場限りで終わらせず、専用の置き場所を作る。逆に、どれも当てはまらなければメインの会話で十分です。</span><span class="en"><strong>"Will it continue? Will it accumulate? Would mixing it up cause trouble?"</strong><br>If any answer is yes, don't treat it as a one-off. Create a dedicated place for it. If none apply, the main conversation is enough.</span></p>
         </div>
         <div class="mini-card">
-          <h4>よくある間違い</h4>
-          <p>得意そうなAIを毎回探すこと自体がコストになっています。多少の得意・不得意より、<strong>「いつも同じ場所でやる」ことによる文脈の蓄積</strong>のほうが効きます。</p>
+          <h4><span class="ja">よくある間違い</span><span class="en">Common mistake</span></h4>
+          <p><span class="ja">得意そうなAIを毎回探すこと自体がコストになっています。多少の得意・不得意より、<strong>「いつも同じ場所でやる」ことによる文脈の蓄積</strong>のほうが効きます。</span><span class="en">Searching for the AI that seems best every time is itself a cost. Accumulating context by <strong>always working in the same place</strong> matters more than small differences in strengths.</span></p>
         </div>
         <div class="mini-card">
-          <h4>この表の読み方</h4>
-          <p>下の基準表は「第一候補」が原則です。第二候補は、第一候補が混んでいる・形式が合わないときの逃げ道として使ってください。</p>
+          <h4><span class="ja">この表の読み方</span><span class="en">How to read this table</span></h4>
+          <p><span class="ja">下の基準表は「第一候補」が原則です。第二候補は、第一候補が混んでいる・形式が合わないときの逃げ道として使ってください。</span><span class="en">The reference table below is based on the first choice. Use the second choice as a fallback when the first is busy or the format doesn't fit.</span></p>
         </div>
       </div>
     </div>
@@ -488,147 +510,147 @@
   <section class="section" id="table">
     <div class="section-head">
       <span class="section-num">02</span>
-      <h2>タスク別 基準表</h2>
-      <p class="desc">カテゴリで絞れます。スマホではカード形式で表示されます。</p>
+      <h2><span class="ja">タスク別 基準表</span><span class="en">Reference table by task</span></h2>
+      <p class="desc"><span class="ja">カテゴリで絞れます。スマホではカード形式で表示されます。</span><span class="en">Filter by category. On phones, rows appear as cards.</span></p>
     </div>
 
-    <div class="filters" role="group" aria-label="カテゴリで絞る">
-      <button class="filter-btn active" data-filter="all">すべて</button>
-      <button class="filter-btn" data-filter="dev">開発</button>
-      <button class="filter-btn" data-filter="research">調査・執筆</button>
-      <button class="filter-btn" data-filter="create">作成・表現</button>
-      <button class="filter-btn" data-filter="daily">日常・継続</button>
+    <div class="filters" role="group" aria-label="Filter by category / カテゴリで絞る">
+      <button class="filter-btn active" data-filter="all"><span class="ja">すべて</span><span class="en">All</span></button>
+      <button class="filter-btn" data-filter="dev"><span class="ja">開発</span><span class="en">Development</span></button>
+      <button class="filter-btn" data-filter="research"><span class="ja">調査・執筆</span><span class="en">Research &amp; writing</span></button>
+      <button class="filter-btn" data-filter="create"><span class="ja">作成・表現</span><span class="en">Creative</span></button>
+      <button class="filter-btn" data-filter="daily"><span class="ja">日常・継続</span><span class="en">Everyday &amp; ongoing</span></button>
     </div>
 
     <div class="table-head" aria-hidden="true">
-      <div>やりたいこと</div><div>第一候補</div><div>第二候補</div><div>選ぶ理由 / 注意</div>
+      <div><span class="ja">やりたいこと</span><span class="en">What you want to do</span></div><div><span class="ja">第一候補</span><span class="en">First choice</span></div><div><span class="ja">第二候補</span><span class="en">Second choice</span></div><div><span class="ja">選ぶ理由 / 注意</span><span class="en">Why / Notes</span></div>
     </div>
 
     <!-- Rows -->
     <article class="row" data-cat="dev">
-      <div><div class="task-name">リポジトリ全体の改修・バグ修正</div><div class="task-sub">複数ファイル、テスト、Git操作まで含む</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-claude">Claude Code</span><div class="pick"><small>自宅PCの開発環境で実行</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-codex">Codex</span><div class="pick"><small>別の視点で並行して任せたいとき</small></div></div>
-      <div class="reason">ファイル横断の理解と実行まで任せられるのはコーディングエージェントだけ。手元で対話しながら進めるなら Claude Code、タスクを切り出して任せるなら Codex。小さな相談で始めず、最初からリポジトリごと渡すのがコツ。</div>
+      <div><div class="task-name"><span class="ja">リポジトリ全体の改修・バグ修正</span><span class="en">Repository-wide changes and bug fixes</span></div><div class="task-sub"><span class="ja">複数ファイル、テスト、Git操作まで含む</span><span class="en">Multiple files, tests, and Git operations included</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-claude">Claude Code</span><div class="pick"><small><span class="ja">自宅PCの開発環境で実行</span><span class="en">Run in your home PC's dev environment</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-codex">Codex</span><div class="pick"><small><span class="ja">別の視点で並行して任せたいとき</span><span class="en">When you want a separate view or parallel work</span></small></div></div>
+      <div class="reason"><span class="ja">ファイル横断の理解と実行まで任せられるのはコーディングエージェントだけ。手元で対話しながら進めるなら Claude Code、タスクを切り出して任せるなら Codex。小さな相談で始めず、最初からリポジトリごと渡すのがコツ。</span><span class="en">Only coding agents can understand code across files and run it. Use Claude Code if you want to work interactively on your machine; use Codex if you want to hand off a well-defined task. Tip: don't start with a small question; give it the whole repository from the start.</span></div>
     </article>
 
     <article class="row" data-cat="dev">
-      <div><div class="task-name">自律実装・PR単位で任せる開発</div><div class="task-sub">仕様を渡して実装〜PR作成まで任せる、並行タスク</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-codex">Codex</span><div class="pick"><small>クラウド上でタスク実行</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-claude">Claude Code</span><div class="pick"><small>手元で見守りながら進めるなら</small></div></div>
-      <div class="reason">「自分はレビューに回りたい」タイプの仕事は Codex が向く。仕様と受け入れ条件を先に文章で固めるほど精度が上がる。手元で試行錯誤したいものは Claude Code に残す。</div>
+      <div><div class="task-name"><span class="ja">自律実装・PR単位で任せる開発</span><span class="en">Autonomous implementation, handed off PR by PR</span></div><div class="task-sub"><span class="ja">仕様を渡して実装〜PR作成まで任せる、並行タスク</span><span class="en">Give a spec and let it implement through to a PR; parallel tasks</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-codex">Codex</span><div class="pick"><small><span class="ja">クラウド上でタスク実行</span><span class="en">Runs tasks in the cloud</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-claude">Claude Code</span><div class="pick"><small><span class="ja">手元で見守りながら進めるなら</span><span class="en">If you want to watch and steer locally</span></small></div></div>
+      <div class="reason"><span class="ja">「自分はレビューに回りたい」タイプの仕事は Codex が向く。仕様と受け入れ条件を先に文章で固めるほど精度が上がる。手元で試行錯誤したいものは Claude Code に残す。</span><span class="en">Codex suits work where you want to move on to reviewing. The more precisely you write the spec and acceptance criteria up front, the better the results. Keep work that needs trial and error in Claude Code.</span></div>
     </article>
 
     <article class="row" data-cat="dev">
-      <div><div class="task-name">IDEで画面を見ながら作る・UI確認まで</div><div class="task-sub">フロントエンド、ブラウザでの見た目確認、複数エージェント並行</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-antigravity">Antigravity</span><div class="pick"><small>Googleのエージェント型IDE</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-claude">Claude Code</span><div class="pick"><small>ロジック中心の実装なら</small></div></div>
-      <div class="reason">エディタ＋ブラウザ確認までIDEの中で完結させたいときの選択肢。Gemini系モデルで動くため、Google系スタックや見た目を詰める作業と相性がよい。ターミナル中心の作業は Claude Code の方が速い。</div>
+      <div><div class="task-name"><span class="ja">IDEで画面を見ながら作る・UI確認まで</span><span class="en">Build while watching the screen in an IDE, including UI checks</span></div><div class="task-sub"><span class="ja">フロントエンド、ブラウザでの見た目確認、複数エージェント並行</span><span class="en">Front-end work, visual checks in the browser, multiple agents in parallel</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-antigravity">Antigravity</span><div class="pick"><small><span class="ja">Googleのエージェント型IDE</span><span class="en">Google's agent-based IDE</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-claude">Claude Code</span><div class="pick"><small><span class="ja">ロジック中心の実装なら</span><span class="en">For logic-focused implementation</span></small></div></div>
+      <div class="reason"><span class="ja">エディタ＋ブラウザ確認までIDEの中で完結させたいときの選択肢。Gemini系モデルで動くため、Google系スタックや見た目を詰める作業と相性がよい。ターミナル中心の作業は Claude Code の方が速い。</span><span class="en">An option when you want editing and browser checks to happen entirely inside the IDE. It runs on Gemini-family models, so it works well with Google stacks and polishing visuals. For terminal-centered work, Claude Code is faster.</span></div>
     </article>
 
     <article class="row" data-cat="dev">
-      <div><div class="task-name">小さなスクリプト・コードの相談</div><div class="task-sub">単発のPython、エラー解釈、書き方の確認</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small>素早く試す</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-claude">Claude（チャット）</span><div class="pick"><small>丁寧な解説が欲しいとき</small></div></div>
-      <div class="reason">プロジェクト化するほどでなければチャットで十分。育ちそうだと感じたら早めに Claude Code へ移す。</div>
+      <div><div class="task-name"><span class="ja">小さなスクリプト・コードの相談</span><span class="en">Quick questions about small scripts and code</span></div><div class="task-sub"><span class="ja">単発のPython、エラー解釈、書き方の確認</span><span class="en">One-off Python, interpreting errors, checking how to write something</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small><span class="ja">素早く試す</span><span class="en">Try it quickly</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-claude"><span class="ja">Claude（チャット）</span><span class="en">Claude (chat)</span></span><div class="pick"><small><span class="ja">丁寧な解説が欲しいとき</span><span class="en">When you want a careful explanation</span></small></div></div>
+      <div class="reason"><span class="ja">プロジェクト化するほどでなければチャットで十分。育ちそうだと感じたら早めに Claude Code へ移す。</span><span class="en">A chat is enough unless it grows into a project. If it starts to look like it will grow, move it to Claude Code early.</span></div>
     </article>
 
     <article class="row" data-cat="dev">
-      <div><div class="task-name">コードレビュー</div><div class="task-sub">重大度別の指摘 + 修正パッチが欲しい</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-claude">Claude Code</span><div class="pick"><small>実ファイルを見て直す</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-codex">Codex</span><div class="pick"><small>別モデルでのクロスチェック</small></div></div>
-      <div class="reason">指摘だけのTODOでは終わらせない。パッチまで出す前提なら、ファイルを直接見られる環境が有利。実装したのと別系統（Claude Code で作ったら Codex、逆も）にレビューさせると、見落としの傾向が分かれて拾える。</div>
+      <div><div class="task-name"><span class="ja">コードレビュー</span><span class="en">Code review</span></div><div class="task-sub"><span class="ja">重大度別の指摘 + 修正パッチが欲しい</span><span class="en">Findings by severity, plus fix patches</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-claude">Claude Code</span><div class="pick"><small><span class="ja">実ファイルを見て直す</span><span class="en">Reads the actual files and fixes them</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-codex">Codex</span><div class="pick"><small><span class="ja">別モデルでのクロスチェック</span><span class="en">Cross-check with a different model</span></small></div></div>
+      <div class="reason"><span class="ja">指摘だけのTODOでは終わらせない。パッチまで出す前提なら、ファイルを直接見られる環境が有利。実装したのと別系統（Claude Code で作ったら Codex、逆も）にレビューさせると、見落としの傾向が分かれて拾える。</span><span class="en">Don't stop at a to-do list of findings. If you expect patches, an environment that can read the files directly has the edge. Have a different system review the code than the one that wrote it (Codex reviews Claude Code's work, and vice versa), so you catch different kinds of oversights.</span></div>
     </article>
 
     <article class="row" data-cat="research">
-      <div><div class="task-name">論文・長いPDFの読解と比較</div><div class="task-sub">複数本を並べて傾向を掴む、長い仕様書</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-gemini">Gemini</span><div class="pick"><small>長文コンテキスト</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-claude">Claude（チャット）</span><div class="pick"><small>深い推論・要約の質</small></div></div>
-      <div class="reason">量を捌くなら Gemini、1本を深く読み解くなら Claude。Graph RAG的な比較は「同じ質問を両方に投げる」と差が見える。</div>
+      <div><div class="task-name"><span class="ja">論文・長いPDFの読解と比較</span><span class="en">Reading and comparing papers and long PDFs</span></div><div class="task-sub"><span class="ja">複数本を並べて傾向を掴む、長い仕様書</span><span class="en">Line up several documents to see trends; long specifications</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-gemini">Gemini</span><div class="pick"><small><span class="ja">長文コンテキスト</span><span class="en">Long context</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-claude"><span class="ja">Claude（チャット）</span><span class="en">Claude (chat)</span></span><div class="pick"><small><span class="ja">深い推論・要約の質</span><span class="en">Deep reasoning and summary quality</span></small></div></div>
+      <div class="reason"><span class="ja">量を捌くなら Gemini、1本を深く読み解くなら Claude。Graph RAG的な比較は「同じ質問を両方に投げる」と差が見える。</span><span class="en">Use Gemini to process volume, and Claude to dig deeply into one document. For Graph RAG-style comparisons, ask both the same question to see the differences.</span></div>
     </article>
 
     <article class="row" data-cat="research">
-      <div><div class="task-name">最新情報の確認・事実チェック</div><div class="task-sub">ニュース、製品情報、日付が絡む調べもの</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-perplexity">Perplexity</span><div class="pick"><small>出典付き検索が専門</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-gemini">Gemini</span><div class="pick"><small>Google検索連携で広く当たる</small></div></div>
-      <div class="reason">検索専用だけあって、回答に出典が並び、元記事へすぐ辿れるのが Perplexity の強み。学習データだけで答えさせない。日付の確認は特に要注意で、出典の日付まで見る。</div>
+      <div><div class="task-name"><span class="ja">最新情報の確認・事実チェック</span><span class="en">Up-to-date information and fact-checking</span></div><div class="task-sub"><span class="ja">ニュース、製品情報、日付が絡む調べもの</span><span class="en">News, product information, research involving dates</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-perplexity">Perplexity</span><div class="pick"><small><span class="ja">出典付き検索が専門</span><span class="en">Specializes in search with sources</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-gemini">Gemini</span><div class="pick"><small><span class="ja">Google検索連携で広く当たる</span><span class="en">Broad coverage via Google Search integration</span></small></div></div>
+      <div class="reason"><span class="ja">検索専用だけあって、回答に出典が並び、元記事へすぐ辿れるのが Perplexity の強み。学習データだけで答えさせない。日付の確認は特に要注意で、出典の日付まで見る。</span><span class="en">As a search-focused tool, Perplexity's strength is that answers come with sources and you can go straight to the original articles. Don't rely on training data alone. Be especially careful with dates, and check the date of each source.</span></div>
     </article>
 
     <article class="row" data-cat="research">
-      <div><div class="task-name">出典付きの比較調査・技術選定</div><div class="task-sub">製品・ライブラリ・手法を並べて比べる、根拠が要る調査</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-perplexity">Perplexity</span><div class="pick"><small>Deep Research / 比較表の土台作り</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-claude">Claude（チャット）</span><div class="pick"><small>集めた材料からの判断・整理</small></div></div>
-      <div class="reason">まず Perplexity で出典付きの材料を集め、判断と文章化は Claude に渡す分け方が安定する。「調べた気になる」だけで終わらず、後から根拠を辿れる形で残る。</div>
+      <div><div class="task-name"><span class="ja">出典付きの比較調査・技術選定</span><span class="en">Comparative research with sources; technology selection</span></div><div class="task-sub"><span class="ja">製品・ライブラリ・手法を並べて比べる、根拠が要る調査</span><span class="en">Compare products, libraries, or methods when evidence is needed</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-perplexity">Perplexity</span><div class="pick"><small><span class="ja">Deep Research / 比較表の土台作り</span><span class="en">Deep Research / building the base for a comparison table</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-claude"><span class="ja">Claude（チャット）</span><span class="en">Claude (chat)</span></span><div class="pick"><small><span class="ja">集めた材料からの判断・整理</span><span class="en">Judgment and organization from gathered material</span></small></div></div>
+      <div class="reason"><span class="ja">まず Perplexity で出典付きの材料を集め、判断と文章化は Claude に渡す分け方が安定する。「調べた気になる」だけで終わらず、後から根拠を辿れる形で残る。</span><span class="en">A stable split: first gather sourced material with Perplexity, then pass judgment and writing to Claude. It goes beyond "feeling like you researched" and leaves a trail of evidence you can follow later.</span></div>
     </article>
 
     <article class="row" data-cat="research">
-      <div><div class="task-name">まず検索して当たりを付ける</div><div class="task-sub">知らない分野の全体像、キーワード探し、用語の確認</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-perplexity">Perplexity</span><div class="pick"><small>質問形式でそのまま投げる</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small>検索付きで壁打ちしながら</small></div></div>
-      <div class="reason">Google検索のキーワードを考える前に、質問文のまま投げられるのが速い。当たりが付いたら、深掘りは Gemini（長文）や Claude（推論）へ切り替える。</div>
+      <div><div class="task-name"><span class="ja">まず検索して当たりを付ける</span><span class="en">Search first to get oriented</span></div><div class="task-sub"><span class="ja">知らない分野の全体像、キーワード探し、用語の確認</span><span class="en">Overview of an unfamiliar field, finding keywords, checking terms</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-perplexity">Perplexity</span><div class="pick"><small><span class="ja">質問形式でそのまま投げる</span><span class="en">Ask your question as it is</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small><span class="ja">検索付きで壁打ちしながら</span><span class="en">Brainstorm with search enabled</span></small></div></div>
+      <div class="reason"><span class="ja">Google検索のキーワードを考える前に、質問文のまま投げられるのが速い。当たりが付いたら、深掘りは Gemini（長文）や Claude（推論）へ切り替える。</span><span class="en">Typing your question as it is goes faster than thinking up search keywords first. Once you have a lead, switch to Gemini (long documents) or Claude (reasoning) for deeper dives.</span></div>
     </article>
 
     <article class="row" data-cat="research">
-      <div><div class="task-name">技術文書・note記事の下書きと推敲</div><div class="task-sub">構成、文章の自然さ、読み手への伝わりやすさ</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-claude">Claude（チャット）</span><div class="pick"><small>長文の構成力</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small>タイトル案・発散</small></div></div>
-      <div class="reason">本文は Claude で組み立て、タイトルや切り口のバリエーション出しは ChatGPT に振ると役割がはっきりする。</div>
+      <div><div class="task-name"><span class="ja">技術文書・note記事の下書きと推敲</span><span class="en">Drafting and revising technical documents and note articles</span></div><div class="task-sub"><span class="ja">構成、文章の自然さ、読み手への伝わりやすさ</span><span class="en">Structure, natural phrasing, how easily readers follow it</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-claude"><span class="ja">Claude（チャット）</span><span class="en">Claude (chat)</span></span><div class="pick"><small><span class="ja">長文の構成力</span><span class="en">Strong long-form structure</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small><span class="ja">タイトル案・発散</span><span class="en">Title ideas and brainstorming</span></small></div></div>
+      <div class="reason"><span class="ja">本文は Claude で組み立て、タイトルや切り口のバリエーション出しは ChatGPT に振ると役割がはっきりする。</span><span class="en">Build the body with Claude, and hand off title and angle variations to ChatGPT. The roles stay clear.</span></div>
     </article>
 
     <article class="row" data-cat="create">
-      <div><div class="task-name">アイデア出し・壁打ち</div><div class="task-sub">企画、イベント、悩みの言語化の第一歩</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small>テンポと発散</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-muse">Muse</span><div class="pick"><small>自分の文脈を踏まえたいとき</small></div></div>
-      <div class="reason">広げるのは ChatGPT、自分の状況に引き寄せて決めるのは Muse。発散と収束で場所を分ける。</div>
+      <div><div class="task-name"><span class="ja">アイデア出し・壁打ち</span><span class="en">Brainstorming</span></div><div class="task-sub"><span class="ja">企画、イベント、悩みの言語化の第一歩</span><span class="en">Plans, events, the first step in putting worries into words</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small><span class="ja">テンポと発散</span><span class="en">Pace and divergent ideas</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-muse">Muse</span><div class="pick"><small><span class="ja">自分の文脈を踏まえたいとき</span><span class="en">When you want to account for your own context</span></small></div></div>
+      <div class="reason"><span class="ja">広げるのは ChatGPT、自分の状況に引き寄せて決めるのは Muse。発散と収束で場所を分ける。</span><span class="en">Expand ideas with ChatGPT, and decide in light of your own situation with Muse. Separate the places for diverging and converging.</span></div>
     </article>
 
     <article class="row" data-cat="create">
-      <div><div class="task-name">画像生成・サムネイル案</div><div class="task-sub">note / YouTube のサムネイル、挿絵のラフ</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small>画像生成が統合</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-gemini">Gemini</span><div class="pick"><small>画像編集系</small></div></div>
-      <div class="reason">最終サムネイルは既存の Python (PIL) パイプラインが本番。AI画像は案出し・素材レベルに留める。</div>
+      <div><div class="task-name"><span class="ja">画像生成・サムネイル案</span><span class="en">Image generation and thumbnail concepts</span></div><div class="task-sub"><span class="ja">note / YouTube のサムネイル、挿絵のラフ</span><span class="en">Thumbnails for note / YouTube, rough sketches for illustrations</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small><span class="ja">画像生成が統合</span><span class="en">Image generation built in</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-gemini">Gemini</span><div class="pick"><small><span class="ja">画像編集系</span><span class="en">Image editing</span></small></div></div>
+      <div class="reason"><span class="ja">最終サムネイルは既存の Python (PIL) パイプラインが本番。AI画像は案出し・素材レベルに留める。</span><span class="en">Final thumbnails are produced by the existing Python (PIL) pipeline. Use AI images only for concepts and raw material.</span></div>
     </article>
 
     <article class="row" data-cat="create">
-      <div><div class="task-name">スライド・発表資料</div><div class="task-sub">ワークショップ、登壇資料、構成から生成まで</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-claude">Claude Code</span><div class="pick"><small>pptxgenjs パイプライン</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-claude">Claude（チャット）</span><div class="pick"><small>構成案だけなら</small></div></div>
-      <div class="reason">既に持っている作成パイプラインを活かすのが最速。構成相談と生成実行を同じ場所に置く。</div>
+      <div><div class="task-name"><span class="ja">スライド・発表資料</span><span class="en">Slides and presentation materials</span></div><div class="task-sub"><span class="ja">ワークショップ、登壇資料、構成から生成まで</span><span class="en">Workshops and talks, from outline to generation</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-claude">Claude Code</span><div class="pick"><small>pptxgenjs <span class="ja">パイプライン</span><span class="en">pipeline</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-claude"><span class="ja">Claude（チャット）</span><span class="en">Claude (chat)</span></span><div class="pick"><small><span class="ja">構成案だけなら</span><span class="en">If you only need an outline</span></small></div></div>
+      <div class="reason"><span class="ja">既に持っている作成パイプラインを活かすのが最速。構成相談と生成実行を同じ場所に置く。</span><span class="en">The fastest route is to use the creation pipeline you already have. Keep outline discussions and generation in the same place.</span></div>
     </article>
 
     <article class="row" data-cat="dev">
-      <div><div class="task-name">データ分析・グラフ作成</div><div class="task-sub">XPSデータ、表計算、可視化</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-claude">Claude Code</span><div class="pick"><small>Pythonを手元で実行</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small>軽い集計・相談</small></div></div>
-      <div class="reason">再現性が要る分析はコードとして残る形に。チャット上の計算だけで終わらせない。</div>
+      <div><div class="task-name"><span class="ja">データ分析・グラフ作成</span><span class="en">Data analysis and charts</span></div><div class="task-sub"><span class="ja">XPSデータ、表計算、可視化</span><span class="en">XPS data, spreadsheets, visualization</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-claude">Claude Code</span><div class="pick"><small><span class="ja">Pythonを手元で実行</span><span class="en">Run Python locally</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small><span class="ja">軽い集計・相談</span><span class="en">Light aggregation and consultation</span></small></div></div>
+      <div class="reason"><span class="ja">再現性が要る分析はコードとして残る形に。チャット上の計算だけで終わらせない。</span><span class="en">Keep analyses that need to be reproducible as code. Don't stop at calculations done in a chat.</span></div>
     </article>
 
     <article class="row" data-cat="dev">
-      <div><div class="task-name">機密・研究データを扱う作業</div><div class="task-sub">未公開データ、社外に出せない情報</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-local">ローカルLLM</span><div class="pick"><small>Ollama / LM Studio</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-claude">Claude Code</span><div class="pick"><small>範囲を限定して</small></div></div>
-      <div class="reason">まず「外に出してよいか」で線を引く。匿名化・要約だけローカルで済ませ、仕上げだけクラウドという分け方も有効。</div>
+      <div><div class="task-name"><span class="ja">機密・研究データを扱う作業</span><span class="en">Work with confidential or research data</span></div><div class="task-sub"><span class="ja">未公開データ、社外に出せない情報</span><span class="en">Unpublished data, information that cannot leave the organization</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-local"><span class="ja">ローカルLLM</span><span class="en">Local LLM</span></span><div class="pick"><small>Ollama / LM Studio</small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-claude">Claude Code</span><div class="pick"><small><span class="ja">範囲を限定して</span><span class="en">With a limited scope</span></small></div></div>
+      <div class="reason"><span class="ja">まず「外に出してよいか」で線を引く。匿名化・要約だけローカルで済ませ、仕上げだけクラウドという分け方も有効。</span><span class="en">First draw the line at "Is it OK to send this outside?" Handling only anonymization and summarization locally, and sending just the final polishing to the cloud, is also an effective split.</span></div>
     </article>
 
     <article class="row" data-cat="daily">
-      <div><div class="task-name">毎日の記録・振り返り・健康管理</div><div class="task-sub">食事記録、生活の振り返り、体重の推移</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-muse">Muse 専用スレッド</span><div class="pick"><small>文脈と記録が蓄積</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-gpt">—</span><div class="pick"><small>分散させない</small></div></div>
-      <div class="reason">ここは使い分けではなく「一本化」が正解。健康・振り返りは既存の専用スレッド以外ではやらない。</div>
+      <div><div class="task-name"><span class="ja">毎日の記録・振り返り・健康管理</span><span class="en">Daily records, reflection, health tracking</span></div><div class="task-sub"><span class="ja">食事記録、生活の振り返り、体重の推移</span><span class="en">Meal logs, life reviews, weight trends</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-muse"><span class="ja">Muse 専用スレッド</span><span class="en">Muse dedicated thread</span></span><div class="pick"><small><span class="ja">文脈と記録が蓄積</span><span class="en">Context and records accumulate</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-gpt">—</span><div class="pick"><small><span class="ja">分散させない</span><span class="en">Don't spread it out</span></small></div></div>
+      <div class="reason"><span class="ja">ここは使い分けではなく「一本化」が正解。健康・振り返りは既存の専用スレッド以外ではやらない。</span><span class="en">Here the answer is "consolidate," not "choose the right tool." Do health tracking and reflection only in the existing dedicated thread.</span></div>
     </article>
 
     <article class="row" data-cat="daily">
-      <div><div class="task-name">予定・メールと絡む判断</div><div class="task-sub">今日やることの優先順位、予定の確認</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-muse">Muse</span><div class="pick"><small>『今日やること』に集約済み</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-gemini">Gemini</span><div class="pick"><small>Google連携で触ることは可能</small></div></div>
-      <div class="reason">Gemini でも Google 連携で予定に触ることはできますが、原田さんの予定・メールの確認と優先順位付けは Muse の『今日やること』と専用スレッドに文脈と記録が溜まっているため、ここに集約するのがぶれません。</div>
+      <div><div class="task-name"><span class="ja">予定・メールと絡む判断</span><span class="en">Decisions involving your schedule and email</span></div><div class="task-sub"><span class="ja">今日やることの優先順位、予定の確認</span><span class="en">Prioritizing today's tasks, checking the schedule</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-muse">Muse</span><div class="pick"><small><span class="ja">『今日やること』に集約済み</span><span class="en">Consolidated in "Today's tasks"</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-gemini">Gemini</span><div class="pick"><small><span class="ja">Google連携で触ることは可能</span><span class="en">Possible via Google integration</span></small></div></div>
+      <div class="reason"><span class="ja">Gemini でも Google 連携で予定に触ることはできますが、原田さんの予定・メールの確認と優先順位付けは Muse の『今日やること』と専用スレッドに文脈と記録が溜まっているため、ここに集約するのがぶれません。</span><span class="en">Gemini can also touch your calendar through Google integration. But Harada's schedule and email review and prioritization build up context and records in Muse's "Today's tasks" and dedicated thread, so consolidating them there avoids drift.</span></div>
     </article>
 
     <article class="row" data-cat="daily">
-      <div><div class="task-name">一回聞いて終わる調べもの・下書き</div><div class="task-sub">言い換え、要約、ちょっとした確認</div></div>
-      <div><span class="mobile-label">第一候補</span><span class="badge b-muse">Muse メイン</span><div class="pick"><small>その場で完結</small></div></div>
-      <div><span class="mobile-label">第二候補</span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small>手が空いている方で</small></div></div>
-      <div class="reason">スレッドを増やしすぎないための受け皿。続く気配が出てきたら、その時点で専用スレッドへ切り出す。</div>
+      <div><div class="task-name"><span class="ja">一回聞いて終わる調べもの・下書き</span><span class="en">One-off lookups and drafts</span></div><div class="task-sub"><span class="ja">言い換え、要約、ちょっとした確認</span><span class="en">Rephrasing, summarizing, quick checks</span></div></div>
+      <div><span class="mobile-label"><span class="ja">第一候補</span><span class="en">First choice</span></span><span class="badge b-muse"><span class="ja">Muse メイン</span><span class="en">Muse (main)</span></span><div class="pick"><small><span class="ja">その場で完結</span><span class="en">Done on the spot</span></small></div></div>
+      <div><span class="mobile-label"><span class="ja">第二候補</span><span class="en">Second choice</span></span><span class="badge b-gpt">ChatGPT</span><div class="pick"><small><span class="ja">手が空いている方で</span><span class="en">Whichever is free</span></small></div></div>
+      <div class="reason"><span class="ja">スレッドを増やしすぎないための受け皿。続く気配が出てきたら、その時点で専用スレッドへ切り出す。</span><span class="en">A catch-all to avoid creating too many threads. When it starts to look like it will continue, split it out into a dedicated thread at that point.</span></div>
     </article>
 
   </section>
@@ -637,26 +659,26 @@
   <section class="section">
     <div class="section-head">
       <span class="section-num">03</span>
-      <h2>新しいタスク判定ヘルパー</h2>
-      <p class="desc">新しいことを始める前に、この2つだけ選んでください。</p>
+      <h2><span class="ja">新しいタスク判定ヘルパー</span><span class="en">New-task helper</span></h2>
+      <p class="desc"><span class="ja">新しいことを始める前に、この2つだけ選んでください。</span><span class="en">Before starting something new, pick just these two options.</span></p>
     </div>
     <div class="helper">
       <div class="helper-grid">
         <div>
-          <label for="sel-nature">タスクの性質は？</label>
+          <label for="sel-nature"><span class="ja">タスクの性質は？</span><span class="en">What is the nature of the task?</span></label>
           <select id="sel-nature">
-            <option value="code">コード／リポジトリを触る</option>
-            <option value="research">調べる／長い資料を読む</option>
-            <option value="write">書く／構成する</option>
-            <option value="idea">アイデア／壁打ち</option>
-            <option value="life">生活・予定・記録に関わる</option>
-            <option value="secret">機密データを扱う</option>
+            <option value="code" data-ja="コード／リポジトリを触る" data-en="Code / working in a repository">コード／リポジトリを触る</option>
+            <option value="research" data-ja="調べる／長い資料を読む" data-en="Research / reading long documents">調べる／長い資料を読む</option>
+            <option value="write" data-ja="書く／構成する" data-en="Writing / structuring">書く／構成する</option>
+            <option value="idea" data-ja="アイデア／壁打ち" data-en="Ideas / brainstorming">アイデア／壁打ち</option>
+            <option value="life" data-ja="生活・予定・記録に関わる" data-en="Daily life, schedule, records">生活・予定・記録に関わる</option>
+            <option value="secret" data-ja="機密データを扱う" data-en="Handling confidential data">機密データを扱う</option>
           </select>
-          <label for="sel-span" style="margin-top:14px">どれくらい続きますか？</label>
+          <label for="sel-span" style="margin-top:14px"><span class="ja">どれくらい続きますか？</span><span class="en">How long will it last?</span></label>
           <select id="sel-span">
-            <option value="once">今日で終わる（単発）</option>
-            <option value="days">数日〜数週間続く</option>
-            <option value="long">繰り返し戻ってくる（継続）</option>
+            <option value="once" data-ja="今日で終わる（単発）" data-en="Just today (one-off)">今日で終わる（単発）</option>
+            <option value="days" data-ja="数日〜数週間続く" data-en="Lasts days to weeks">数日〜数週間続く</option>
+            <option value="long" data-ja="繰り返し戻ってくる（継続）" data-en="Recurring (ongoing)">繰り返し戻ってくる（継続）</option>
           </select>
         </div>
         <div class="result" id="helper-result" aria-live="polite">
@@ -670,80 +692,80 @@
   <section class="section">
     <div class="section-head">
       <span class="section-num">04</span>
-      <h2>ツール別の定位置</h2>
-      <p class="desc">得意・不得意より「何の担当か」で覚える。</p>
+      <h2><span class="ja">ツール別の定位置</span><span class="en">Each tool's role</span></h2>
+      <p class="desc"><span class="ja">得意・不得意より「何の担当か」で覚える。</span><span class="en">Remember each tool by its role, not by its strengths and weaknesses.</span></p>
     </div>
     <div class="tools">
       <article class="tool">
         <div class="tool-top" style="background:var(--chatgpt)"></div>
         <h3>ChatGPT</h3>
-        <p class="role">汎用相談・発散 担当</p>
+        <p class="role"><span class="ja">汎用相談・発散 担当</span><span class="en">General consultation and divergent thinking</span></p>
         <dl>
-          <div><dt>得意</dt><dd>壁打ち、言い換え、画像生成、素早い試作、幅広い雑相談</dd></div>
-          <div><dt>注意</dt><dd>長い文脈の保持と、プロジェクト全体の一貫性は弱め。単発向き</dd></div>
+          <div><dt><span class="ja">得意</span><span class="en">Strengths</span></dt><dd><span class="ja">壁打ち、言い換え、画像生成、素早い試作、幅広い雑相談</span><span class="en">Brainstorming, rephrasing, image generation, quick prototypes, wide-ranging casual questions</span></dd></div>
+          <div><dt><span class="ja">注意</span><span class="en">Caution</span></dt><dd><span class="ja">長い文脈の保持と、プロジェクト全体の一貫性は弱め。単発向き</span><span class="en">Weaker at holding long context and keeping a whole project consistent. Best for one-offs</span></dd></div>
         </dl>
-        <div class="home"><b>原田さんの定位置</b><br>思いついたときの最初の相談相手。決める前の「広げる」フェーズ。</div>
+        <div class="home"><b><span class="ja">原田さんの定位置</span><span class="en">Harada's home</span></b><br><span class="ja">思いついたときの最初の相談相手。決める前の「広げる」フェーズ。</span><span class="en">The first person to ask when an idea strikes. Where you "expand" before deciding.</span></div>
       </article>
       <article class="tool">
         <div class="tool-top" style="background:var(--codex)"></div>
         <h3>Codex</h3>
-        <p class="role">自律実装・並行開発 担当</p>
+        <p class="role"><span class="ja">自律実装・並行開発 担当</span><span class="en">Autonomous implementation and parallel development</span></p>
         <dl>
-          <div><dt>得意</dt><dd>仕様を渡しての自律実装、クラウド上でのタスク実行、PR作成、複数タスクの並行処理、GitHub連携</dd></div>
-          <div><dt>注意</dt><dd>Claude Code と役割が重なる。両方を同じタスクに使うと成果物が分散するので、タスク単位でどちらかに寄せる。仕様が曖昧だと出来がぶれる</dd></div>
+          <div><dt><span class="ja">得意</span><span class="en">Strengths</span></dt><dd><span class="ja">仕様を渡しての自律実装、クラウド上でのタスク実行、PR作成、複数タスクの並行処理、GitHub連携</span><span class="en">Autonomous implementation from a spec, cloud task execution, PR creation, parallel handling of multiple tasks, GitHub integration</span></dd></div>
+          <div><dt><span class="ja">注意</span><span class="en">Caution</span></dt><dd><span class="ja">Claude Code と役割が重なる。両方を同じタスクに使うと成果物が分散するので、タスク単位でどちらかに寄せる。仕様が曖昧だと出来がぶれる</span><span class="en">Overlaps with Claude Code. Using both on the same task scatters the output, so pick one per task. Vague specs lead to uneven results</span></dd></div>
         </dl>
-        <div class="home"><b>原田さんの定位置</b><br>切り出せる開発タスクの委託先と、別系統でのコードレビュー役。Claude Code の「セカンドオピニオン」として使うと重なりが活きる。</div>
+        <div class="home"><b><span class="ja">原田さんの定位置</span><span class="en">Harada's home</span></b><br><span class="ja">切り出せる開発タスクの委託先と、別系統でのコードレビュー役。Claude Code の「セカンドオピニオン」として使うと重なりが活きる。</span><span class="en">The place to hand off separable development tasks, and a code reviewer from a different system. Using it as a second opinion on Claude Code makes the overlap useful.</span></div>
       </article>
       <article class="tool">
         <div class="tool-top" style="background:var(--claude)"></div>
         <h3>Claude / Claude Code</h3>
-        <p class="role">執筆・開発・実行 担当</p>
+        <p class="role"><span class="ja">執筆・開発・実行 担当</span><span class="en">Writing, development, and execution</span></p>
         <dl>
-          <div><dt>使い分け</dt><dd>Claude（チャット）は長文の執筆・読解・相談用。Claude Code はファイル操作と実行まで行う開発用。同じ系統でも置き場所は分ける</dd></div>
-          <div><dt>得意</dt><dd>リポジトリ改修、テスト、スライド生成パイプライン、長文執筆の土台作り</dd></div>
-          <div><dt>注意</dt><dd>Claude Code は会社業務では使わない。自宅PCの開発に閉じる。気軽な雑談には重い</dd></div>
+          <div><dt><span class="ja">使い分け</span><span class="en">How to use</span></dt><dd><span class="ja">Claude（チャット）は長文の執筆・読解・相談用。Claude Code はファイル操作と実行まで行う開発用。同じ系統でも置き場所は分ける</span><span class="en">Claude (chat) is for long-form writing, reading and consultation. Claude Code is for development, including file operations and execution. Even within the same family, keep them in separate places</span></dd></div>
+          <div><dt><span class="ja">得意</span><span class="en">Strengths</span></dt><dd><span class="ja">リポジトリ改修、テスト、スライド生成パイプライン、長文執筆の土台作り</span><span class="en">Repository changes, tests, the slide-generation pipeline, building the foundation for long-form writing</span></dd></div>
+          <div><dt><span class="ja">注意</span><span class="en">Caution</span></dt><dd><span class="ja">Claude Code は会社業務では使わない。自宅PCの開発に閉じる。気軽な雑談には重い</span><span class="en">Don't use Claude Code for company work; keep it to development on your home PC. Too heavy for casual chat</span></dd></div>
         </dl>
-        <div class="home"><b>原田さんの定位置</b><br>「作る」と決まったものの実行場所。XPSアプリ、OSS、資料生成。文章だけならチャット版で十分なことも多い。</div>
+        <div class="home"><b><span class="ja">原田さんの定位置</span><span class="en">Harada's home</span></b><br><span class="ja">「作る」と決まったものの実行場所。XPSアプリ、OSS、資料生成。文章だけならチャット版で十分なことも多い。</span><span class="en">Where things go once you've decided to build them: XPS apps, OSS, document generation. For text alone, the chat version is often enough.</span></div>
       </article>
       <article class="tool">
         <div class="tool-top" style="background:var(--antigravity)"></div>
         <h3>Antigravity</h3>
-        <p class="role">IDE型エージェント開発 担当</p>
+        <p class="role"><span class="ja">IDE型エージェント開発 担当</span><span class="en">Agent-based IDE development</span></p>
         <dl>
-          <div><dt>得意</dt><dd>Googleのエージェント型IDE。エディタ＋ターミナル＋ブラウザ確認をIDE内で完結、複数エージェントの並行作業、Gemini系モデルでの実装</dd></div>
-          <div><dt>注意</dt><dd>新しい環境なので、既存の Claude Code 中心のワークフロー（フックや規約）と併用するときは置き場所を分ける。手元の設定資産はそのまま移らない</dd></div>
+          <div><dt><span class="ja">得意</span><span class="en">Strengths</span></dt><dd><span class="ja">Googleのエージェント型IDE。エディタ＋ターミナル＋ブラウザ確認をIDE内で完結、複数エージェントの並行作業、Gemini系モデルでの実装</span><span class="en">Google's agent-based IDE. Editor, terminal and browser checks all within the IDE; multiple agents working in parallel; implementation with Gemini-family models</span></dd></div>
+          <div><dt><span class="ja">注意</span><span class="en">Caution</span></dt><dd><span class="ja">新しい環境なので、既存の Claude Code 中心のワークフロー（フックや規約）と併用するときは置き場所を分ける。手元の設定資産はそのまま移らない</span><span class="en">It's a new environment. When combining it with your existing Claude Code-centered workflow (hooks and conventions), keep them in separate places. Your local settings don't carry over as they are</span></dd></div>
         </dl>
-        <div class="home"><b>原田さんの定位置</b><br>画面を見ながら作るUI寄りの開発と、試作をIDEで一気に形にする場面。腰を据えたリポジトリ開発の主戦場は当面 Claude Code のまま。</div>
+        <div class="home"><b><span class="ja">原田さんの定位置</span><span class="en">Harada's home</span></b><br><span class="ja">画面を見ながら作るUI寄りの開発と、試作をIDEで一気に形にする場面。腰を据えたリポジトリ開発の主戦場は当面 Claude Code のまま。</span><span class="en">For UI-focused development where you build while watching the screen, and for shaping prototypes quickly in the IDE. For sustained repository development, Claude Code remains the main venue for now.</span></div>
       </article>
       <article class="tool">
         <div class="tool-top" style="background:var(--gemini)"></div>
         <h3>Gemini</h3>
-        <p class="role">長文・Google連携 担当</p>
+        <p class="role"><span class="ja">長文・Google連携 担当</span><span class="en">Long documents and Google integration</span></p>
         <dl>
-          <div><dt>得意</dt><dd>長いPDF・大量資料の処理、検索連携、Googleドライブ／Workspace連携</dd></div>
-          <div><dt>注意</dt><dd>文章の推敲や細かいコード改修は他に譲る。出典確認は自分で</dd></div>
+          <div><dt><span class="ja">得意</span><span class="en">Strengths</span></dt><dd><span class="ja">長いPDF・大量資料の処理、検索連携、Googleドライブ／Workspace連携</span><span class="en">Processing long PDFs and large volumes of material, search integration, Google Drive / Workspace integration</span></dd></div>
+          <div><dt><span class="ja">注意</span><span class="en">Caution</span></dt><dd><span class="ja">文章の推敲や細かいコード改修は他に譲る。出典確認は自分で</span><span class="en">Leave fine-grained text editing and detailed code changes to others. Check sources yourself</span></dd></div>
         </dl>
-        <div class="home"><b>原田さんの定位置</b><br>論文を束で読む、資料の山をまず捌く場所。単発の検索確認は Perplexity に寄せる。</div>
+        <div class="home"><b><span class="ja">原田さんの定位置</span><span class="en">Harada's home</span></b><br><span class="ja">論文を束で読む、資料の山をまず捌く場所。単発の検索確認は Perplexity に寄せる。</span><span class="en">Where you read papers in bulk and first work through piles of material. Route one-off search checks to Perplexity.</span></div>
       </article>
       <article class="tool">
         <div class="tool-top" style="background:var(--perplexity)"></div>
         <h3>Perplexity</h3>
-        <p class="role">検索・出典確認 担当</p>
+        <p class="role"><span class="ja">検索・出典確認 担当</span><span class="en">Search and source checking</span></p>
         <dl>
-          <div><dt>得意</dt><dd>出典付きの検索回答、事実チェック、製品・技術の比較調査、Deep Researchでのレポート土台作り。質問文のまま投げられる</dd></div>
-          <div><dt>注意</dt><dd>検索と要約が専門で、長文執筆やコード実行は本業ではない。出典自体の信頼性確認までは自分で。集めた材料の判断は他に渡す</dd></div>
+          <div><dt><span class="ja">得意</span><span class="en">Strengths</span></dt><dd><span class="ja">出典付きの検索回答、事実チェック、製品・技術の比較調査、Deep Researchでのレポート土台作り。質問文のまま投げられる</span><span class="en">Search answers with sources, fact-checking, product and technology comparisons, building report foundations with Deep Research. You can ask your question as it is</span></dd></div>
+          <div><dt><span class="ja">注意</span><span class="en">Caution</span></dt><dd><span class="ja">検索と要約が専門で、長文執筆やコード実行は本業ではない。出典自体の信頼性確認までは自分で。集めた材料の判断は他に渡す</span><span class="en">Specializes in search and summarization; long-form writing and code execution are not its focus. Check the reliability of the sources yourself. Pass judgment on the gathered material to others</span></dd></div>
         </dl>
-        <div class="home"><b>原田さんの定位置</b><br>調べものの入口はここに固定。出典を辿れる形で材料を集め、深掘りや執筆は Gemini／Claude へ渡す。</div>
+        <div class="home"><b><span class="ja">原田さんの定位置</span><span class="en">Harada's home</span></b><br><span class="ja">調べものの入口はここに固定。出典を辿れる形で材料を集め、深掘りや執筆は Gemini／Claude へ渡す。</span><span class="en">Keep this as the entry point for research. Gather material in a way that lets you trace sources, and pass deeper dives and writing to Gemini or Claude.</span></div>
       </article>
       <article class="tool">
         <div class="tool-top" style="background:var(--muse)"></div>
         <h3>Muse</h3>
-        <p class="role">継続・生活文脈 担当</p>
+        <p class="role"><span class="ja">継続・生活文脈 担当</span><span class="en">Ongoing matters and life context</span></p>
         <dl>
-          <div><dt>得意</dt><dd>予定・メールと連携した判断、毎日の記録、文脈を踏まえた伴走、専用スレッド運用</dd></div>
-          <div><dt>注意</dt><dd>大規模なコード実行や大量ファイル処理の主戦場ではない</dd></div>
+          <div><dt><span class="ja">得意</span><span class="en">Strengths</span></dt><dd><span class="ja">予定・メールと連携した判断、毎日の記録、文脈を踏まえた伴走、専用スレッド運用</span><span class="en">Decisions linked to your schedule and email, daily records, context-aware support, dedicated-thread operation</span></dd></div>
+          <div><dt><span class="ja">注意</span><span class="en">Caution</span></dt><dd><span class="ja">大規模なコード実行や大量ファイル処理の主戦場ではない</span><span class="en">Not the main venue for large-scale code execution or bulk file processing</span></dd></div>
         </dl>
-        <div class="home"><b>原田さんの定位置</b><br>健康、振り返り、今日やること、旅の計画など「続くもの」のホーム。</div>
+        <div class="home"><b><span class="ja">原田さんの定位置</span><span class="en">Harada's home</span></b><br><span class="ja">健康、振り返り、今日やること、旅の計画など「続くもの」のホーム。</span><span class="en">The home for things that continue: health, reflection, today's tasks, travel plans.</span></div>
       </article>
     </div>
   </section>
@@ -752,31 +774,31 @@
   <section class="section">
     <div class="section-head">
       <span class="section-num">05</span>
-      <h2>「置き場所」の決め方 — スレッドを立てるか</h2>
-      <p class="desc">AI選びより先に決めるのは、こちらです。</p>
+      <h2><span class="ja">「置き場所」の決め方 — スレッドを立てるか</span><span class="en">Choosing a place: start a thread or not</span></h2>
+      <p class="desc"><span class="ja">AI選びより先に決めるのは、こちらです。</span><span class="en">Decide this before choosing an AI.</span></p>
     </div>
     <div class="place-grid">
       <div class="place strong">
-        <h3>専用スレッドを立てる <span>続くタスク</span></h3>
-        <p>下のうち1つでも当てはまれば、メインで始めず最初から分ける。</p>
+        <h3><span class="ja">専用スレッドを立てる</span><span class="en">Start a dedicated thread</span> <span class="pill"><span class="ja">続くタスク</span><span class="en">Ongoing task</span></span></h3>
+        <p><span class="ja">下のうち1つでも当てはまれば、メインで始めず最初から分ける。</span><span class="en">If even one of the points below applies, don't start in the main chat. Separate it from the beginning.</span></p>
         <ul class="checklist">
-          <li>何日も続く、または繰り返し戻ってくる見込みがある</li>
-          <li>専用のファイル・記録・数値が溜まっていく</li>
-          <li>他の話題と混ざると判断がぶれる（健康、転職、大きな開発など）</li>
-          <li>「前回の続き」が前提になることが多い</li>
+          <li><span class="ja">何日も続く、または繰り返し戻ってくる見込みがある</span><span class="en">It will last for days, or you expect to keep coming back to it</span></li>
+          <li><span class="ja">専用のファイル・記録・数値が溜まっていく</span><span class="en">Dedicated files, records or numbers will accumulate</span></li>
+          <li><span class="ja">他の話題と混ざると判断がぶれる（健康、転職、大きな開発など）</span><span class="en">Mixing it with other topics would distort your judgment (health, career change, major development, etc.)</span></li>
+          <li><span class="ja">「前回の続き」が前提になることが多い</span><span class="en">It often depends on picking up where you left off</span></li>
         </ul>
-        <p class="examples"><b>例：</b> 食事記録、毎日の振り返り、転職活動、台湾旅行の計画、XPSピーク分離の開発</p>
+        <p class="examples"><span class="ja"><b>例：</b> 食事記録、毎日の振り返り、転職活動、台湾旅行の計画、XPSピーク分離の開発</span><span class="en"><b>Examples:</b> meal logs, daily reflection, a job search, planning a trip to Taiwan, developing XPS peak separation</span></p>
       </div>
       <div class="place">
-        <h3>メインのままでよい</h3>
-        <p>当てはまらなければ、場所を増やさない。増やしすぎもコストです。</p>
+        <h3><span class="ja">メインのままでよい</span><span class="en">The main chat is fine</span></h3>
+        <p><span class="ja">当てはまらなければ、場所を増やさない。増やしすぎもコストです。</span><span class="en">If none apply, don't add more places. Adding too many is also a cost.</span></p>
         <ul class="checklist">
-          <li>一回聞いて終わる、その場の調べもの</li>
-          <li>短い下書き・言い換え・要約</li>
-          <li>記録として残す必要がない相談</li>
-          <li>まだ続くかどうか分からない試しの一歩</li>
+          <li><span class="ja">一回聞いて終わる、その場の調べもの</span><span class="en">A one-off lookup you finish in one go</span></li>
+          <li><span class="ja">短い下書き・言い換え・要約</span><span class="en">Short drafts, rephrasing, summaries</span></li>
+          <li><span class="ja">記録として残す必要がない相談</span><span class="en">Consultations you don't need to keep as a record</span></li>
+          <li><span class="ja">まだ続くかどうか分からない試しの一歩</span><span class="en">A tentative first step when you don't yet know whether it will continue</span></li>
         </ul>
-        <p class="examples"><b>判断のコツ：</b> 試しにメインで始めて、2回目に戻ってきたら専用スレッドへ切り出す。それで遅くありません。</p>
+        <p class="examples"><span class="ja"><b>判断のコツ：</b> 試しにメインで始めて、2回目に戻ってきたら専用スレッドへ切り出す。それで遅くありません。</span><span class="en"><b>Tip:</b> Start in the main chat as a trial. When you come back a second time, split it into a dedicated thread. It's not too late to do so then.</span></p>
       </div>
     </div>
   </section>
@@ -785,33 +807,33 @@
   <section class="section">
     <div class="section-head">
       <span class="section-num">06</span>
-      <h2>組み合わせの型</h2>
-      <p class="desc">1つで完結させず、工程で渡すと質が上がります。</p>
+      <h2><span class="ja">組み合わせの型</span><span class="en">Combination patterns</span></h2>
+      <p class="desc"><span class="ja">1つで完結させず、工程で渡すと質が上がります。</span><span class="en">Quality improves when you pass work along in stages rather than finishing everything in one tool.</span></p>
     </div>
     <div class="patterns">
       <article class="pattern">
-        <div class="pattern-label">PATTERN A — 論文・調査もの</div>
-        <h3>調べてから、書いて、作る</h3>
-        <div class="flow"><span class="flow-step">Perplexity 検索</span><span class="flow-arrow">→</span><span class="flow-step">Gemini 長文処理</span><span class="flow-arrow">→</span><span class="flow-step">Claude（チャット）執筆</span><span class="flow-arrow">→</span><span class="flow-step">Claude Code 実装</span></div>
-        <p>まず Perplexity で出典付きの当たりを付け、大量の文献は Gemini で捌く。論旨と文章は Claude（チャット）で組み立て、コードや資料として形にする段階で Claude Code へ渡す。</p>
+        <div class="pattern-label"><span class="ja">PATTERN A — 論文・調査もの</span><span class="en">PATTERN A — Papers and research</span></div>
+        <h3><span class="ja">調べてから、書いて、作る</span><span class="en">Research first, then write, then build</span></h3>
+        <div class="flow"><span class="flow-step"><span class="ja">Perplexity 検索</span><span class="en">Perplexity search</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">Gemini 長文処理</span><span class="en">Gemini long-document processing</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">Claude（チャット）執筆</span><span class="en">Claude (chat) writing</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">Claude Code 実装</span><span class="en">Claude Code implementation</span></span></div>
+        <p><span class="ja">まず Perplexity で出典付きの当たりを付け、大量の文献は Gemini で捌く。論旨と文章は Claude（チャット）で組み立て、コードや資料として形にする段階で Claude Code へ渡す。</span><span class="en">Start with Perplexity to find sourced leads, and process large volumes of literature with Gemini. Build the argument and text in Claude (chat), and move to Claude Code when shaping it into code or materials.</span></p>
       </article>
       <article class="pattern">
-        <div class="pattern-label">PATTERN D — 開発のクロスチェック</div>
-        <h3>作る役と、見る役を分ける</h3>
-        <div class="flow"><span class="flow-step">Claude Code 実装</span><span class="flow-arrow">→</span><span class="flow-step">Codex レビュー</span><span class="flow-arrow">→</span><span class="flow-step">Antigravity で画面確認</span></div>
-        <p>実装とレビューを同じ系統で回すと見落としが揃う。別系統の Codex に重大度別レビューを当て、見た目の確認が要るものは Antigravity のブラウザ確認で締める。逆向き（Codex 実装 → Claude Code レビュー）でも同じ。</p>
+        <div class="pattern-label"><span class="ja">PATTERN D — 開発のクロスチェック</span><span class="en">PATTERN D — Cross-checking development</span></div>
+        <h3><span class="ja">作る役と、見る役を分ける</span><span class="en">Separate the builder from the reviewer</span></h3>
+        <div class="flow"><span class="flow-step"><span class="ja">Claude Code 実装</span><span class="en">Claude Code implementation</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">Codex レビュー</span><span class="en">Codex review</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">Antigravity で画面確認</span><span class="en">Screen check in Antigravity</span></span></div>
+        <p><span class="ja">実装とレビューを同じ系統で回すと見落としが揃う。別系統の Codex に重大度別レビューを当て、見た目の確認が要るものは Antigravity のブラウザ確認で締める。逆向き（Codex 実装 → Claude Code レビュー）でも同じ。</span><span class="en">If implementation and review come from the same system, the same oversights line up. Have Codex, a different system, run a severity-based review, and finish anything where appearance matters with a browser check in Antigravity. The reverse (Codex implements, Claude Code reviews) works the same way.</span></p>
       </article>
       <article class="pattern">
-        <div class="pattern-label">PATTERN B — 新しい企画</div>
-        <h3>広げて、自分の文脈で決める</h3>
-        <div class="flow"><span class="flow-step">ChatGPT 壁打ち</span><span class="flow-arrow">→</span><span class="flow-step">Muse 整理</span><span class="flow-arrow">→</span><span class="flow-step">専用スレッドで実行</span></div>
-        <p>発散は ChatGPT で思い切り広げ、予定や自分の状況を踏まえた取捨選択は Muse で。決まったらホームを作って進める。</p>
+        <div class="pattern-label"><span class="ja">PATTERN B — 新しい企画</span><span class="en">PATTERN B — New plans</span></div>
+        <h3><span class="ja">広げて、自分の文脈で決める</span><span class="en">Expand, then decide in your own context</span></h3>
+        <div class="flow"><span class="flow-step"><span class="ja">ChatGPT 壁打ち</span><span class="en">ChatGPT brainstorming</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">Muse 整理</span><span class="en">Muse organization</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">専用スレッドで実行</span><span class="en">Execute in a dedicated thread</span></span></div>
+        <p><span class="ja">発散は ChatGPT で思い切り広げ、予定や自分の状況を踏まえた取捨選択は Muse で。決まったらホームを作って進める。</span><span class="en">Brainstorm freely with ChatGPT, and make choices that account for your schedule and situation with Muse. Once decided, create a home and proceed.</span></p>
       </article>
       <article class="pattern">
-        <div class="pattern-label">PATTERN C — 機密を含む作業</div>
-        <h3>ローカルで下処理、クラウドで仕上げ</h3>
-        <div class="flow"><span class="flow-step">ローカルLLM 要約</span><span class="flow-arrow">→</span><span class="flow-step">匿名化して渡す</span><span class="flow-arrow">→</span><span class="flow-step">クラウドで仕上げ</span></div>
-        <p>生データはローカルから出さない。要約・匿名化したものだけをクラウドに渡せば、品質と安全性を両立できる。</p>
+        <div class="pattern-label"><span class="ja">PATTERN C — 機密を含む作業</span><span class="en">PATTERN C — Work involving confidential data</span></div>
+        <h3><span class="ja">ローカルで下処理、クラウドで仕上げ</span><span class="en">Preprocess locally, finish in the cloud</span></h3>
+        <div class="flow"><span class="flow-step"><span class="ja">ローカルLLM 要約</span><span class="en">Local LLM summary</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">匿名化して渡す</span><span class="en">Anonymize before sharing</span></span><span class="flow-arrow">→</span><span class="flow-step"><span class="ja">クラウドで仕上げ</span><span class="en">Finish in the cloud</span></span></div>
+        <p><span class="ja">生データはローカルから出さない。要約・匿名化したものだけをクラウドに渡せば、品質と安全性を両立できる。</span><span class="en">Don't send raw data out of the local environment. If you send only summarized and anonymized material to the cloud, you get both quality and safety.</span></p>
       </article>
     </div>
   </section>
@@ -820,102 +842,112 @@
   <section class="section" id="alternatives">
     <div class="section-head">
       <span class="section-num">07</span>
-      <h2>おすすめ代替AI一覧</h2>
-      <p class="desc">主担当が使えないとき、料金や提供条件を変えたいとき、データを置く国・地域を選びたいときの受け皿です。</p>
+      <h2><span class="ja">おすすめ代替AI一覧</span><span class="en">Recommended alternative AIs</span></h2>
+      <p class="desc"><span class="ja">主担当が使えないとき、料金や提供条件を変えたいとき、データを置く国・地域を選びたいときの受け皿です。</span><span class="en">A fallback for when your main tool is unavailable, when you want different pricing or terms, or when you want to choose where your data is hosted.</span></p>
     </div>
 
-    <p class="alt-intro">この一覧は、§02〜§04 の主担当に対する<strong>代替候補</strong>として、AIが公開情報をもとに整理したものです。選定にあたっては、目安として <strong>① 開発元とデータの管轄が明確であること、② 日本語と業務利用で実績があること、③ 既存の主担当と役割が重なり、乗り換え先として説明できること</strong> の3点を置いていますが、これはAIによる整理・提案であり、性能の優劣を断定するランキングではありません。まずは主担当で型を作り、代替は「セカンドオピニオン」「障害・混雑時の逃げ道」「機密レベルに応じた振り分け先」として使うのがおすすめです。実際の利用判断は、各サービスの最新の提供条件や規約をご自身でご確認ください。</p>
+    <p class="alt-intro"><span class="ja">この一覧は、§02〜§04 の主担当に対する<strong>代替候補</strong>として、AIが公開情報をもとに整理したものです。選定にあたっては、目安として <strong>① 開発元とデータの管轄が明確であること、② 日本語と業務利用で実績があること、③ 既存の主担当と役割が重なり、乗り換え先として説明できること</strong> の3点を置いていますが、これはAIによる整理・提案であり、性能の優劣を断定するランキングではありません。まずは主担当で型を作り、代替は「セカンドオピニオン」「障害・混雑時の逃げ道」「機密レベルに応じた振り分け先」として使うのがおすすめです。実際の利用判断は、各サービスの最新の提供条件や規約をご自身でご確認ください。</span><span class="en">This list is a set of <strong>alternative candidates</strong> to the main tools in §02–§04, organized by an AI from public information. The selection used three rough criteria: <strong>① a clear developer and data jurisdiction, ② a track record in Japanese and business use, and ③ overlap with the main tool's role so it can be explained as a switching option</strong>. This is an AI-generated organization and proposal, not a ranking that declares one tool definitively better. Build your pattern with the main tool first, and use alternatives as a "second opinion," a "fallback during outages or congestion," or a "destination matched to confidentiality level." For actual decisions, please check each service's latest terms and conditions yourself.</span></p>
 
     <div class="alt-cat">
-      <h3>開発系 — コーディングエージェント／IDEの代替</h3>
-      <span>代替先：Claude Code / Codex / Antigravity</span>
+      <h3><span class="ja">開発系 — コーディングエージェント／IDEの代替</span><span class="en">Development — alternatives to coding agents and IDEs</span></h3>
+      <span><span class="ja">代替先：Claude Code / Codex / Antigravity</span><span class="en">Alternative to: Claude Code / Codex / Antigravity</span></span>
       <div class="alt-cat-line" aria-hidden="true"></div>
     </div>
-    <div class="alt-head" aria-hidden="true"><div>代替AI</div><div>何の代替になるか</div><div>強み・向く用途 / 注意</div></div>
+    <div class="alt-head" aria-hidden="true"><div><span class="ja">代替AI</span><span class="en">AI tool</span></div><div><span class="ja">何の代替になるか</span><span class="en">What it replaces</span></div><div><span class="ja">強み・向く用途 / 注意</span><span class="en">Strengths, good uses / Notes</span></div></div>
 
     <article class="alt-row">
-      <div><div class="alt-name">GitHub Copilot</div><div class="alt-origin">米国 ・ Microsoft / GitHub</div><div style="margin-top:8px"><span class="badge b-copilot">Copilot</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>Claude Code / Codex の代替</b>エディタ内補完とエージェント作業の入口として最も導入しやすい選択肢。</div></div>
-      <div class="reason"><strong>強み：</strong>VS Code をはじめ主要エディタに統合され、補完・チャット・エージェントモードまで1つの契約で使える。GitHub のリポジトリ・Issue・PR との連携が自然で、チーム導入の実績も多い。<br><strong>注意：</strong>大規模な自律実装は仕様の渡し方に左右される。まずは補完＋小タスクから試すと役割が見えやすい。</div>
+      <div><div class="alt-name">GitHub Copilot</div><div class="alt-origin"><span class="ja">米国 ・ Microsoft / GitHub</span><span class="en">USA · Microsoft / GitHub</span></div><div style="margin-top:8px"><span class="badge b-copilot">Copilot</span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">Claude Code / Codex の代替</span><span class="en">Alternative to Claude Code / Codex</span></b><span class="ja">エディタ内補完とエージェント作業の入口として最も導入しやすい選択肢。</span><span class="en">The easiest option to adopt as an entry point for in-editor completion and agent work.</span></div></div>
+      <div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">VS Code をはじめ主要エディタに統合され、補完・チャット・エージェントモードまで1つの契約で使える。GitHub のリポジトリ・Issue・PR との連携が自然で、チーム導入の実績も多い。</span><span class="en">Built into major editors including VS Code, with completion, chat and agent mode under one subscription. Works naturally with GitHub repositories, Issues and PRs, and has many team adoption cases.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">大規模な自律実装は仕様の渡し方に左右される。まずは補完＋小タスクから試すと役割が見えやすい。</span><span class="en">Large autonomous implementations depend heavily on how the spec is given. Start with completion and small tasks to see its role clearly.</span></div>
     </article>
 
     <article class="alt-row">
-      <div><div class="alt-name">Cursor</div><div class="alt-origin">米国 ・ Anysphere</div><div style="margin-top:8px"><span class="badge b-cursor">Cursor</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>Antigravity / Claude Code の代替</b>IDE そのものをAI前提で作り直したエディタで作業したいとき。</div></div>
-      <div><span class="mobile-label">強み・注意</span><div class="reason"><strong>強み：</strong>VS Code 系の操作感のまま、コードベース全体を参照した編集・複数ファイル変更・モデル切り替えができる。画面を見ながら試作を詰める作業と相性がよい。<br><strong>注意：</strong>既存の VS Code 設定や拡張機能との兼ね合いを確認してから移行する。小規模チーム・個人開発での採用例が多い。</div></div>
+      <div><div class="alt-name">Cursor</div><div class="alt-origin"><span class="ja">米国 ・ Anysphere</span><span class="en">USA · Anysphere</span></div><div style="margin-top:8px"><span class="badge b-cursor">Cursor</span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">Antigravity / Claude Code の代替</span><span class="en">Alternative to Antigravity / Claude Code</span></b><span class="ja">IDE そのものをAI前提で作り直したエディタで作業したいとき。</span><span class="en">For when you want to work in an editor rebuilt around AI from the ground up.</span></div></div>
+      <div><span class="mobile-label"><span class="ja">強み・注意</span><span class="en">Strengths / Notes</span></span><div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">VS Code 系の操作感のまま、コードベース全体を参照した編集・複数ファイル変更・モデル切り替えができる。画面を見ながら試作を詰める作業と相性がよい。</span><span class="en">Keeps the feel of VS Code while letting you edit with the whole codebase in view, change multiple files, and switch models. Works well for refining prototypes while watching the screen.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">既存の VS Code 設定や拡張機能との兼ね合いを確認してから移行する。小規模チーム・個人開発での採用例が多い。</span><span class="en">Check compatibility with your existing VS Code settings and extensions before switching. Many adoptions are by small teams and individual developers.</span></div></div>
     </article>
 
     <article class="alt-row">
-      <div><div class="alt-name">Kiro</div><div class="alt-origin">米国 ・ AWS（Amazon Web Services）</div><div style="margin-top:8px"><span class="badge b-kiro">Kiro</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>Claude Code / Codex の代替</b>仕様を先に固めてから実装に入る進め方を取りたいとき。</div></div>
-      <div><span class="mobile-label">強み・注意</span><div class="reason"><strong>強み：</strong>要件・設計・タスクリストといった仕様ドキュメントを起点に開発を進める「スペック駆動」が特徴。AWS 環境で開発している場合に導入しやすい。<br><strong>注意：</strong>小粒な修正を素早く回す用途より、ある程度まとまった機能開発で真価が出る。まず1機能で型を試すのがよい。</div></div>
-    </article>
-
-    <div class="alt-cat">
-      <h3>汎用・検索系 — チャット／RAGの代替</h3>
-      <span>代替先：ChatGPT / Claude（チャット）/ Perplexity</span>
-      <div class="alt-cat-line" aria-hidden="true"></div>
-    </div>
-    <div class="alt-head" aria-hidden="true"><div>代替AI</div><div>何の代替になるか</div><div>強み・向く用途 / 注意</div></div>
-
-    <article class="alt-row">
-      <div><div class="alt-name">Mistral — Le Chat / Codestral</div><div class="alt-origin">フランス ・ Mistral AI</div><div style="margin-top:8px"><span class="badge b-mistral">Mistral</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>ChatGPT / Claude（チャット）の代替</b>欧州製を選びたいとき、データの置き場所を気にする場合の受け皿。</div></div>
-      <div><span class="mobile-label">強み・注意</span><div class="reason"><strong>強み：</strong>対話用が Le Chat、コード生成用が Codestral と役割が分かれている。欧州の提供元であることを重視する組織や、米国系以外の選択肢を持っておきたい場合に有力。<br><strong>注意：</strong>日本語の細かなニュアンスや国内情報のカバーは、用途ごとに主担当と出力を見比べてから本採用する。</div></div>
-    </article>
-
-    <article class="alt-row">
-      <div><div class="alt-name">Cohere — Command</div><div class="alt-origin">カナダ ・ Cohere</div><div style="margin-top:8px"><span class="badge b-cohere">Cohere</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>ChatGPT / Claude（チャット）の代替</b>社内文書検索など、企業向け RAG を組むとき。</div></div>
-      <div><span class="mobile-label">強み・注意</span><div class="reason"><strong>強み：</strong>企業向けに設計され、検索と組み合わせる RAG、多言語対応、API 経由の組み込みで実績がある。自社システムに組み込む前提なら有力な候補になる。<br><strong>注意：</strong>個人がそのままチャットで使うというより、開発者が API で組み込む使い方が中心。単発の壁打ちなら主担当の方が手軽。</div></div>
+      <div><div class="alt-name">Kiro</div><div class="alt-origin"><span class="ja">米国 ・ AWS（Amazon Web Services）</span><span class="en">USA · AWS (Amazon Web Services)</span></div><div style="margin-top:8px"><span class="badge b-kiro">Kiro</span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">Claude Code / Codex の代替</span><span class="en">Alternative to Claude Code / Codex</span></b><span class="ja">仕様を先に固めてから実装に入る進め方を取りたいとき。</span><span class="en">When you want to firm up the spec before moving into implementation.</span></div></div>
+      <div><span class="mobile-label"><span class="ja">強み・注意</span><span class="en">Strengths / Notes</span></span><div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">要件・設計・タスクリストといった仕様ドキュメントを起点に開発を進める「スペック駆動」が特徴。AWS 環境で開発している場合に導入しやすい。</span><span class="en">Its "spec-driven" approach starts development from specification documents such as requirements, design and task lists. Easy to adopt if you develop in an AWS environment.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">小粒な修正を素早く回す用途より、ある程度まとまった機能開発で真価が出る。まず1機能で型を試すのがよい。</span><span class="en">Its real value shows in reasonably sized feature development rather than quick small fixes. Try it on one feature first.</span></div></div>
     </article>
 
     <div class="alt-cat">
-      <h3>機微な情報向け — ローカル実行／国産モデル</h3>
-      <span>代替先：クラウド型AI全般（機密を外に出したくないとき）</span>
+      <h3><span class="ja">汎用・検索系 — チャット／RAGの代替</span><span class="en">General and search — alternatives to chat and RAG</span></h3>
+      <span><span class="ja">代替先：ChatGPT / Claude（チャット）/ Perplexity</span><span class="en">Alternative to: ChatGPT / Claude (chat) / Perplexity</span></span>
       <div class="alt-cat-line" aria-hidden="true"></div>
     </div>
-    <div class="alt-head" aria-hidden="true"><div>代替AI</div><div>何の代替になるか</div><div>強み・向く用途 / 注意</div></div>
+    <div class="alt-head" aria-hidden="true"><div><span class="ja">代替AI</span><span class="en">AI tool</span></div><div><span class="ja">何の代替になるか</span><span class="en">What it replaces</span></div><div><span class="ja">強み・向く用途 / 注意</span><span class="en">Strengths, good uses / Notes</span></div></div>
 
     <article class="alt-row">
-      <div><div class="alt-name">Llama系 — LM Studio / Ollama でローカル実行</div><div class="alt-origin">米国 ・ Meta（公開モデル）＋ ローカル実行環境</div><div style="margin-top:8px"><span class="badge b-llama">Llama / Local</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>すべてのクラウドAIの代替（下処理用）</b>研究データ・未公開情報を端末の外に出したくないとき。</div></div>
-      <div><span class="mobile-label">強み・注意</span><div class="reason"><strong>強み：</strong>モデルを自分の PC で動かすため、入力データが外部サーバーに送られない。要約・匿名化・分類といった下処理をローカルで済ませ、仕上げだけクラウドに渡す「Pattern C」と組み合わせると効果的。<br><strong>注意：</strong>性能は PC のスペックとモデルサイズに依存する。大きなモデルを期待値にせず、用途を絞って使う。</div></div>
+      <div><div class="alt-name">Mistral — Le Chat / Codestral</div><div class="alt-origin"><span class="ja">フランス ・ Mistral AI</span><span class="en">France · Mistral AI</span></div><div style="margin-top:8px"><span class="badge b-mistral">Mistral</span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">ChatGPT / Claude（チャット）の代替</span><span class="en">Alternative to ChatGPT / Claude (chat)</span></b><span class="ja">欧州製を選びたいとき、データの置き場所を気にする場合の受け皿。</span><span class="en">A fallback for when you prefer a European product or care where your data is stored.</span></div></div>
+      <div><span class="mobile-label"><span class="ja">強み・注意</span><span class="en">Strengths / Notes</span></span><div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">対話用が Le Chat、コード生成用が Codestral と役割が分かれている。欧州の提供元であることを重視する組織や、米国系以外の選択肢を持っておきたい場合に有力。</span><span class="en">Roles are split: Le Chat for conversation, Codestral for code generation. A strong candidate for organizations that value a European provider or want an option outside US-based services.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">日本語の細かなニュアンスや国内情報のカバーは、用途ごとに主担当と出力を見比べてから本採用する。</span><span class="en">For fine nuances of Japanese and coverage of domestic information, compare its output with the main tool for each use before adopting it.</span></div></div>
     </article>
 
     <article class="alt-row">
-      <div><div class="alt-name">ELYZA</div><div class="alt-origin">日本 ・ ELYZA（東京大学発スタートアップ）</div><div style="margin-top:8px"><span class="badge b-jp">国産</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>ChatGPT / Claude（チャット）の代替</b>日本語業務と国内提供元を重視するとき。</div></div>
-      <div><span class="mobile-label">強み・注意</span><div class="reason"><strong>強み：</strong>日本語に最適化したモデルを国内で開発・提供。日本語の業務文書や国内向け用途で、国産であること自体が選定理由になる場面に合う。<br><strong>注意：</strong>提供形態（API／法人向け等）を確認してから組み込む。汎用チャットの代替として使う場合は、対象業務で試してから判断する。</div></div>
+      <div><div class="alt-name">Cohere — Command</div><div class="alt-origin"><span class="ja">カナダ ・ Cohere</span><span class="en">Canada · Cohere</span></div><div style="margin-top:8px"><span class="badge b-cohere">Cohere</span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">ChatGPT / Claude（チャット）の代替</span><span class="en">Alternative to ChatGPT / Claude (chat)</span></b><span class="ja">社内文書検索など、企業向け RAG を組むとき。</span><span class="en">For building enterprise RAG, such as internal document search.</span></div></div>
+      <div><span class="mobile-label"><span class="ja">強み・注意</span><span class="en">Strengths / Notes</span></span><div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">企業向けに設計され、検索と組み合わせる RAG、多言語対応、API 経由の組み込みで実績がある。自社システムに組み込む前提なら有力な候補になる。</span><span class="en">Designed for enterprises, with a track record in RAG combined with search, multilingual support, and integration via API. A strong candidate if you plan to embed it in your own systems.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">個人がそのままチャットで使うというより、開発者が API で組み込む使い方が中心。単発の壁打ちなら主担当の方が手軽。</span><span class="en">Mainly used by developers integrating it via API, rather than individuals chatting with it directly. For a quick one-off brainstorm, the main tool is easier.</span></div></div>
+    </article>
+
+    <div class="alt-cat">
+      <h3><span class="ja">機微な情報向け — ローカル実行／国産モデル</span><span class="en">For sensitive data — local execution and Japanese models</span></h3>
+      <span><span class="ja">代替先：クラウド型AI全般（機密を外に出したくないとき）</span><span class="en">Alternative to: cloud AI in general (when you don't want data to leave)</span></span>
+      <div class="alt-cat-line" aria-hidden="true"></div>
+    </div>
+    <div class="alt-head" aria-hidden="true"><div><span class="ja">代替AI</span><span class="en">AI tool</span></div><div><span class="ja">何の代替になるか</span><span class="en">What it replaces</span></div><div><span class="ja">強み・向く用途 / 注意</span><span class="en">Strengths, good uses / Notes</span></div></div>
+
+    <article class="alt-row">
+      <div><div class="alt-name">Llama系 — LM Studio / Ollama でローカル実行</div><div class="alt-origin"><span class="ja">米国 ・ Meta（公開モデル）＋ ローカル実行環境</span><span class="en">USA · Meta (open models) + local runtimes</span></div><div style="margin-top:8px"><span class="badge b-llama">Llama / Local</span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">すべてのクラウドAIの代替（下処理用）</span><span class="en">Alternative to all cloud AI (for preprocessing)</span></b><span class="ja">研究データ・未公開情報を端末の外に出したくないとき。</span><span class="en">When you don't want research data or unpublished information to leave your device.</span></div></div>
+      <div><span class="mobile-label"><span class="ja">強み・注意</span><span class="en">Strengths / Notes</span></span><div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">モデルを自分の PC で動かすため、入力データが外部サーバーに送られない。要約・匿名化・分類といった下処理をローカルで済ませ、仕上げだけクラウドに渡す「Pattern C」と組み合わせると効果的。</span><span class="en">Because the model runs on your own PC, input data is never sent to an external server. Combined with Pattern C, it works well for preprocessing such as summarization, anonymization and classification locally, and sending only the final polishing to the cloud.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">性能は PC のスペックとモデルサイズに依存する。大きなモデルを期待値にせず、用途を絞って使う。</span><span class="en">Performance depends on your PC's specs and model size. Don't expect a large model; narrow the use cases.</span></div></div>
     </article>
 
     <article class="alt-row">
-      <div><div class="alt-name">tsuzumi</div><div class="alt-origin">日本 ・ NTT</div><div style="margin-top:8px"><span class="badge b-jp">国産</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>クラウド大規模モデルの代替</b>軽量に動かしたい、オンプレミスで運用したいとき。</div></div>
-      <div><span class="mobile-label">強み・注意</span><div class="reason"><strong>強み：</strong>NTT が開発した日本語 LLM で、比較的小さなサイズでも日本語タスクをこなせる軽量さが特徴。限られた計算資源や閉じた環境での運用を検討するときの候補になる。<br><strong>注意：</strong>大規模モデルと同等の汎用性能を求める用途には不向き。業務特化でチューニングする前提で評価する。</div></div>
+      <div><div class="alt-name">ELYZA</div><div class="alt-origin"><span class="ja">日本 ・ ELYZA（東京大学発スタートアップ）</span><span class="en">Japan · ELYZA (University of Tokyo spin-off)</span></div><div style="margin-top:8px"><span class="badge b-jp"><span class="ja">国産</span><span class="en">Japanese-made</span></span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">ChatGPT / Claude（チャット）の代替</span><span class="en">Alternative to ChatGPT / Claude (chat)</span></b><span class="ja">日本語業務と国内提供元を重視するとき。</span><span class="en">When Japanese business work and a domestic provider matter most.</span></div></div>
+      <div><span class="mobile-label"><span class="ja">強み・注意</span><span class="en">Strengths / Notes</span></span><div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">日本語に最適化したモデルを国内で開発・提供。日本語の業務文書や国内向け用途で、国産であること自体が選定理由になる場面に合う。</span><span class="en">Models optimized for Japanese, developed and provided domestically. Suited to Japanese business documents and domestic use, where being Japanese-made is itself a reason to choose it.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">提供形態（API／法人向け等）を確認してから組み込む。汎用チャットの代替として使う場合は、対象業務で試してから判断する。</span><span class="en">Check the offering format (API, enterprise plans, etc.) before integrating. If using it as a general chat alternative, test it on your actual work before deciding.</span></div></div>
     </article>
 
     <article class="alt-row">
-      <div><div class="alt-name">PLaMo</div><div class="alt-origin">日本 ・ Preferred Networks / Preferred Elements</div><div style="margin-top:8px"><span class="badge b-jp">国産</span></div></div>
-      <div><span class="mobile-label">代替先</span><div class="alt-replace"><b>ChatGPT / Claude（チャット）の代替</b>国産の大規模モデルを業務で試したいとき。</div></div>
-      <div><span class="mobile-label">強み・注意</span><div class="reason"><strong>強み：</strong>国内で開発された日本語対応の大規模言語モデル。日本語の読み書きを中心とした業務での利用を想定して開発が進められている。<br><strong>注意：</strong>利用形態や提供プランは変わりやすいため、導入前に公式の提供条件を必ず確認する。</div></div>
+      <div><div class="alt-name">tsuzumi</div><div class="alt-origin"><span class="ja">日本 ・ NTT</span><span class="en">Japan · NTT</span></div><div style="margin-top:8px"><span class="badge b-jp"><span class="ja">国産</span><span class="en">Japanese-made</span></span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">クラウド大規模モデルの代替</span><span class="en">Alternative to large cloud models</span></b><span class="ja">軽量に動かしたい、オンプレミスで運用したいとき。</span><span class="en">When you want to run something lightweight or operate on-premises.</span></div></div>
+      <div><span class="mobile-label"><span class="ja">強み・注意</span><span class="en">Strengths / Notes</span></span><div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">NTT が開発した日本語 LLM で、比較的小さなサイズでも日本語タスクをこなせる軽量さが特徴。限られた計算資源や閉じた環境での運用を検討するときの候補になる。</span><span class="en">A Japanese LLM developed by NTT, lightweight enough to handle Japanese tasks at a relatively small size. A candidate when considering operation with limited compute or in a closed environment.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">大規模モデルと同等の汎用性能を求める用途には不向き。業務特化でチューニングする前提で評価する。</span><span class="en">Not suited to uses that need general-purpose performance equal to large models. Evaluate it on the assumption that it will be tuned for specific business tasks.</span></div></div>
     </article>
 
-    <div class="security-note" role="note" aria-label="中国製モデルについての補足">
-      <h3>補足 — 中国製モデルの扱いについて</h3>
-      <p>この表はAIが情報をまとめたものであり、各ツールの評価や候補の線引きも、AIによる整理・提案です。<code>DeepSeek</code>、<code>Qwen（Alibaba）</code>、<code>Kimi（Moonshot AI）</code> などの中国製モデルについては、性能面の評価とは別に、<strong>データの保管場所・適用される法制度・組織でのセキュリティ審査</strong>を気にする方も多いため、この表ではおすすめ代替AIの候補からは外して整理しています。</p>
-      <p>これは利用そのものを否定するものではありません。業務データや研究データを扱う場合は特に、提供元の国・地域や最新の規約をご自身でご確認のうえ、利用するかどうかをご判断ください。目安として「そのAIに、社外秘の文書をそのまま貼れるか？」を考えてみるのも一つの方法です — 貼れない場合は、要約・匿名化したうえで §07 のローカル／国産の受け皿を検討する、という形でこの表では提案しています。</p>
+    <article class="alt-row">
+      <div><div class="alt-name">PLaMo</div><div class="alt-origin"><span class="ja">日本 ・ Preferred Networks / Preferred Elements</span><span class="en">Japan · Preferred Networks / Preferred Elements</span></div><div style="margin-top:8px"><span class="badge b-jp"><span class="ja">国産</span><span class="en">Japanese-made</span></span></div></div>
+      <div><span class="mobile-label"><span class="ja">代替先</span><span class="en">Alternative to</span></span><div class="alt-replace"><b><span class="ja">ChatGPT / Claude（チャット）の代替</span><span class="en">Alternative to ChatGPT / Claude (chat)</span></b><span class="ja">国産の大規模モデルを業務で試したいとき。</span><span class="en">When you want to test a domestic large model for business work.</span></div></div>
+      <div><span class="mobile-label"><span class="ja">強み・注意</span><span class="en">Strengths / Notes</span></span><div class="reason"><strong><span class="ja">強み：</span><span class="en">Strengths:</span></strong><span class="ja">国内で開発された日本語対応の大規模言語モデル。日本語の読み書きを中心とした業務での利用を想定して開発が進められている。</span><span class="en">A large language model developed in Japan with Japanese support, built with business use centered on Japanese reading and writing in mind.</span><br><strong><span class="ja">注意：</span><span class="en">Notes:</span></strong><span class="ja">利用形態や提供プランは変わりやすいため、導入前に公式の提供条件を必ず確認する。</span><span class="en">Usage formats and plans change often, so always check the official terms before adopting it.</span></div></div>
+    </article>
+
+    <div class="security-note" role="note" aria-label="Note on Chinese models / 中国製モデルについての補足">
+      <h3><span class="ja">補足 — 中国製モデルの扱いについて</span><span class="en">Note — How Chinese models are handled</span></h3>
+      <p><span class="ja">この表はAIが情報をまとめたものであり、各ツールの評価や候補の線引きも、AIによる整理・提案です。<code>DeepSeek</code>、<code>Qwen（Alibaba）</code>、<code>Kimi（Moonshot AI）</code> などの中国製モデルについては、性能面の評価とは別に、<strong>データの保管場所・適用される法制度・組織でのセキュリティ審査</strong>を気にする方も多いため、この表ではおすすめ代替AIの候補からは外して整理しています。</span><span class="en">This table is an AI-generated summary of information, and the evaluations of each tool and the lines drawn between candidates are also AI-generated organization and proposals. Chinese models such as <code>DeepSeek</code>, <code>Qwen (Alibaba)</code> and <code>Kimi (Moonshot AI)</code> are left out of the recommended alternatives in this table, separately from performance evaluation, because many people care about <strong>where data is stored, which legal system applies, and organizational security review</strong>.</span></p>
+      <p><span class="ja">これは利用そのものを否定するものではありません。業務データや研究データを扱う場合は特に、提供元の国・地域や最新の規約をご自身でご確認のうえ、利用するかどうかをご判断ください。目安として「そのAIに、社外秘の文書をそのまま貼れるか？」を考えてみるのも一つの方法です — 貼れない場合は、要約・匿名化したうえで §07 のローカル／国産の受け皿を検討する、という形でこの表では提案しています。</span><span class="en">This is not a rejection of their use. When handling business or research data in particular, check the provider's country or region and latest terms yourself, then decide whether to use them. As a rule of thumb, ask: "Can I paste an internal-only document into this AI as it is?" If not, summarize or anonymize it first and consider the local or domestic options in §07. That is the approach this table suggests.</span></p>
     </div>
   </section>
 
   <footer>
-    <div><strong>使い方のメモ</strong> — 新しいタスクが来たら、まず §01 の5問 → §03 のヘルパー → 必要なら §05 で置き場所を決める。主担当の代替が必要になったら §07 を見る。表にないタスクは「性質が一番近い行」に寄せて判断してください。<br><strong>この表について</strong> — この表はAIが情報をまとめたものであり、各ツールの評価・使い分け・線引きはいずれもAIによる整理・提案です。サービス内容や提供条件は変わることがありますので、実際の利用判断は各ツールの公式情報などをご自身でご確認ください。</div>
-    <div>ChatGPT / Codex / Claude（チャット＋Code）/ Antigravity / Gemini / Perplexity / Muse ＋ 代替AI 9件 — 2026年12月</div>
+    <div><strong><span class="ja">使い方のメモ</span><span class="en">Usage notes</span></strong> — <span class="ja">新しいタスクが来たら、まず §01 の5問 → §03 のヘルパー → 必要なら §05 で置き場所を決める。主担当の代替が必要になったら §07 を見る。表にないタスクは「性質が一番近い行」に寄せて判断してください。</span><span class="en">When a new task comes in, first go through the 5 questions in §01, then the helper in §03, and if needed decide the place in §05. If you need an alternative to a main tool, see §07. For tasks not in the table, use the row whose nature is closest.</span><br><strong><span class="ja">この表について</span><span class="en">About this table</span></strong> — <span class="ja">この表はAIが情報をまとめたものであり、各ツールの評価・使い分け・線引きはいずれもAIによる整理・提案です。サービス内容や提供条件は変わることがありますので、実際の利用判断は各ツールの公式情報などをご自身でご確認ください。</span><span class="en">This table is an AI-generated summary of information. The evaluations, usage distinctions and lines drawn are all AI-generated organization and proposals. Services and terms change, so please check each tool's official information before making actual decisions.</span></div>
+    <div><span class="ja">ChatGPT / Codex / Claude（チャット＋Code）/ Antigravity / Gemini / Perplexity / Muse ＋ 代替AI 9件 — 2026年12月</span><span class="en">ChatGPT / Codex / Claude (chat + Code) / Antigravity / Gemini / Perplexity / Muse + 9 alternative AIs — December 2026</span></div>
   </footer>
 
 </div>
 
 <script>
+  // Language (ja default; remembers choice; ?lang=en overrides)
+  var LANG = 'ja';
+  try {
+    var savedLang = localStorage.getItem('ai-osusume-lang');
+    if (savedLang === 'ja' || savedLang === 'en') LANG = savedLang;
+  } catch (e) {}
+  try {
+    if (new URLSearchParams(location.search).get('lang') === 'en') LANG = 'en';
+  } catch (e) {}
+
   // Filter
   var filterBtns = document.querySelectorAll('.filter-btn');
   var rows = document.querySelectorAll('.row[data-cat]');
@@ -940,31 +972,89 @@
   var resultBox = document.getElementById('helper-result');
 
   var recommendations = {
-    code:     { badge:'b-claude', label:'Claude Code', title:'Claude Code をホームに、Codex／Antigravity を使い分ける', once:'単発でもコード実行が絡むなら Claude Code が確実です。切り出せるタスクなら Codex に投げて自分はレビューに回るのも手です。ファイルごと見せた方が早く、チャットの断片のやり取りは避けます。', days:'数日続く開発は Claude Code をホームに固定。並行できるサブタスクだけ Codex へ、UI確認が要る部分だけ Antigravity へ切り出しても構いませんが、成果物は一か所に集めます。', long:'継続開発は Claude Code + 専用スレッド／プロジェクトで管理。Codex は別系統のレビュー役として定期的に当てると、見落としが減ります。' },
-    research: { badge:'b-perplexity', label:'Perplexity', title:'Perplexity で出典付きで調べ、Gemini／Claude で深める', once:'単発の調べものは Perplexity が第一候補です。出典付きで返るので、その場で元記事まで確認してください。', days:'数日にわたる調査は Perplexity で出典付きの材料を集めて起点にし、大量資料の処理は Gemini、読み解きと比較は Claude に渡す「Pattern A」が向いています。', long:'繰り返し調べるテーマは Muse の専用スレッドに論点を溜め、調査の実行だけ Perplexity／Gemini／Claude に振る形が安定します。' },
-    write:    { badge:'b-claude', label:'Claude', title:'Claude をホームにする', once:'単発の下書き・推敲は Claude でそのまま完結させて構いません。', days:'連載や資料作りは Claude をホームに。タイトル案や切り口出しだけ ChatGPT に発散させるのがおすすめです。', long:'書き続けるテーマは Muse の専用スレッドか Claude のプロジェクトに置き、過去の文章とトーンを参照できる状態を保ちます。' },
-    idea:     { badge:'b-gpt', label:'ChatGPT', title:'ChatGPT で広げる', once:'単発の壁打ちは ChatGPT で十分です。場所を増やさないでください。', days:'数日考える企画は、発散は ChatGPT、収束と決定は Muse で行う「Pattern B」が合います。', long:'繰り返し戻るテーマになったら、壁打ちの場所ではなく Muse の専用スレッドをホームに格上げしてください。' },
-    life:     { badge:'b-muse', label:'Muse 専用スレッド', title:'Muse の専用スレッドを作る', once:'今日だけの確認なら Muse のメイン／『今日やること』で完結させます。新しく場所は作りません。', days:'数日続く生活タスクは最初から専用スレッドへ。予定・メールとの連携は Muse でしかできません。', long:'継続タスクは迷わず専用スレッドが正解です。健康・振り返りのように、文脈の蓄積自体が価値になります。' },
-    secret:   { badge:'b-local', label:'ローカルLLM', title:'まずローカルで処理する', once:'単発でも機密はローカルLLM（Ollama / LM Studio）で処理し、外に出す範囲を決めてからクラウドを使います。', days:'数日続く機密作業はローカルをホームにし、匿名化した要約だけをクラウドへ渡す「Pattern C」を型にしてください。', long:'継続する機密タスクは置き場所を固定し、毎回「何を出してよいか」の判断を繰り返さないようにルールを最初に決めます。' }
+    code: {
+      badge:'b-claude', label:{ja:'Claude Code', en:'Claude Code'},
+      title:{ja:'Claude Code をホームに、Codex／Antigravity を使い分ける', en:'Claude Code as home, with Codex / Antigravity as alternatives'},
+      once:{ja:'単発でもコード実行が絡むなら Claude Code が確実です。切り出せるタスクなら Codex に投げて自分はレビューに回るのも手です。ファイルごと見せた方が早く、チャットの断片のやり取りは避けます。', en:'For a one-off that still involves running code, Claude Code is the reliable choice. For a task you can split off, you can also hand it to Codex and take the reviewer role yourself. Showing the whole file is faster than back-and-forth with fragments in a chat.'},
+      days:{ja:'数日続く開発は Claude Code をホームに固定。並行できるサブタスクだけ Codex へ、UI確認が要る部分だけ Antigravity へ切り出しても構いませんが、成果物は一か所に集めます。', en:'For development lasting several days, fix Claude Code as the home. You may split parallel subtasks to Codex and UI-check parts in Antigravity, but gather the deliverables in one place.'},
+      long:{ja:'継続開発は Claude Code + 専用スレッド／プロジェクトで管理。Codex は別系統のレビュー役として定期的に当てると、見落としが減ります。', en:'For ongoing development, manage it with Claude Code plus a dedicated thread or project. Run Codex as a reviewer from a different system now and then to reduce oversights.'}
+    },
+    research: {
+      badge:'b-perplexity', label:{ja:'Perplexity', en:'Perplexity'},
+      title:{ja:'Perplexity で出典付きで調べ、Gemini／Claude で深める', en:'Research with sources in Perplexity, then go deeper with Gemini / Claude'},
+      once:{ja:'単発の調べものは Perplexity が第一候補です。出典付きで返るので、その場で元記事まで確認してください。', en:'For a one-off lookup, Perplexity is the first choice. It returns sources, so check the original article right there.'},
+      days:{ja:'数日にわたる調査は Perplexity で出典付きの材料を集めて起点にし、大量資料の処理は Gemini、読み解きと比較は Claude に渡す「Pattern A」が向いています。', en:'For research spanning several days, start by gathering sourced material with Perplexity, then follow Pattern A: Gemini for large volumes, Claude for reading and comparison.'},
+      long:{ja:'繰り返し調べるテーマは Muse の専用スレッドに論点を溜め、調査の実行だけ Perplexity／Gemini／Claude に振る形が安定します。', en:'For topics you research repeatedly, collect the questions in a dedicated Muse thread and hand only the research itself to Perplexity, Gemini or Claude. This is the most stable setup.'}
+    },
+    write: {
+      badge:'b-claude', label:{ja:'Claude', en:'Claude'},
+      title:{ja:'Claude をホームにする', en:'Make Claude the home'},
+      once:{ja:'単発の下書き・推敲は Claude でそのまま完結させて構いません。', en:'For a one-off draft or revision, finishing it in Claude is fine.'},
+      days:{ja:'連載や資料作りは Claude をホームに。タイトル案や切り口出しだけ ChatGPT に発散させるのがおすすめです。', en:'For a series or document, make Claude the home, and let ChatGPT diverge on title and angle ideas only.'},
+      long:{ja:'書き続けるテーマは Muse の専用スレッドか Claude のプロジェクトに置き、過去の文章とトーンを参照できる状態を保ちます。', en:'Keep topics you keep writing about in a dedicated Muse thread or a Claude project, so past writing and tone stay available for reference.'}
+    },
+    idea: {
+      badge:'b-gpt', label:{ja:'ChatGPT', en:'ChatGPT'},
+      title:{ja:'ChatGPT で広げる', en:'Expand with ChatGPT'},
+      once:{ja:'単発の壁打ちは ChatGPT で十分です。場所を増やさないでください。', en:'For a one-off brainstorm, ChatGPT is enough. Don\'t add more places.'},
+      days:{ja:'数日考える企画は、発散は ChatGPT、収束と決定は Muse で行う「Pattern B」が合います。', en:'For a plan you think about over several days, use Pattern B: diverge with ChatGPT, converge and decide with Muse.'},
+      long:{ja:'繰り返し戻るテーマになったら、壁打ちの場所ではなく Muse の専用スレッドをホームに格上げしてください。', en:'Once it becomes a topic you keep coming back to, promote it from a brainstorming spot to a dedicated Muse thread as its home.'}
+    },
+    life: {
+      badge:'b-muse', label:{ja:'Muse 専用スレッド', en:'Muse dedicated thread'},
+      title:{ja:'Muse の専用スレッドを作る', en:'Create a dedicated Muse thread'},
+      once:{ja:'今日だけの確認なら Muse のメイン／『今日やること』で完結させます。新しく場所は作りません。', en:'For a check that\'s only for today, finish it in Muse\'s main chat or "Today\'s tasks." Don\'t create a new place.'},
+      days:{ja:'数日続く生活タスクは最初から専用スレッドへ。予定・メールとの連携は Muse でしかできません。', en:'Start everyday tasks lasting several days in a dedicated thread from the beginning. Only Muse links to your schedule and email.'},
+      long:{ja:'継続タスクは迷わず専用スレッドが正解です。健康・振り返りのように、文脈の蓄積自体が価値になります。', en:'For ongoing tasks, the dedicated thread is always the right answer. As with health and reflection, the accumulated context is itself the value.'}
+    },
+    secret: {
+      badge:'b-local', label:{ja:'ローカルLLM', en:'Local LLM'},
+      title:{ja:'まずローカルで処理する', en:'Process locally first'},
+      once:{ja:'単発でも機密はローカルLLM（Ollama / LM Studio）で処理し、外に出す範囲を決めてからクラウドを使います。', en:'Even for one-offs, process confidential data with a local LLM (Ollama / LM Studio), decide what may leave, and only then use the cloud.'},
+      days:{ja:'数日続く機密作業はローカルをホームにし、匿名化した要約だけをクラウドへ渡す「Pattern C」を型にしてください。', en:'For confidential work lasting several days, make local the home and follow Pattern C: send only anonymized summaries to the cloud.'},
+      long:{ja:'継続する機密タスクは置き場所を固定し、毎回「何を出してよいか」の判断を繰り返さないようにルールを最初に決めます。', en:'For ongoing confidential work, fix where it lives and set the rules on what may be shared up front, so you don\'t have to decide every time.'}
+    }
+  };
+
+  var PLACE = {
+    ja: { once:'置き場所：メインのままでよい（新規スレッド不要）', days:'置き場所：ホームを1つ決めて、期間中は変えない', long:'置き場所：専用スレッド／プロジェクトを作る' },
+    en: { once:'Place: stay in the main chat (no new thread needed)', days:'Place: pick one home and keep it for the duration', long:'Place: create a dedicated thread / project' }
   };
 
   function updateHelper(){
     var n = selNature.value;
     var s = selSpan.value;
     var rec = recommendations[n];
-    var place = '';
-    if(s === 'long') place = '置き場所：専用スレッド／プロジェクトを作る';
-    else if(s === 'days') place = '置き場所：ホームを1つ決めて、期間中は変えない';
-    else place = '置き場所：メインのままでよい（新規スレッド不要）';
     resultBox.innerHTML =
-      '<span class="badge ' + rec.badge + '">' + rec.label + '</span>' +
-      '<h4>' + rec.title + '</h4>' +
-      '<p>' + rec[s] + '</p>' +
-      '<p style="margin-top:10px;font-weight:700;color:var(--ink)">' + place + '</p>';
+      '<span class="badge ' + rec.badge + '">' + rec.label[LANG] + '</span>' +
+      '<h4>' + rec.title[LANG] + '</h4>' +
+      '<p>' + rec[s][LANG] + '</p>' +
+      '<p style="margin-top:10px;font-weight:700;color:var(--ink)">' + PLACE[LANG][s] + '</p>';
   }
   selNature.addEventListener('change', updateHelper);
   selSpan.addEventListener('change', updateHelper);
-  updateHelper();
+
+  // Apply language
+  function applyLang(){
+    document.documentElement.setAttribute('data-lang', LANG);
+    document.documentElement.lang = LANG;
+    document.title = LANG === 'en'
+      ? 'AI Tool Selection Guide'
+      : 'AIの使い分け基準表 | AI Tool Selection Guide';
+    document.getElementById('lang-toggle').textContent = LANG === 'en' ? '日本語' : 'English';
+    document.querySelectorAll('option[data-ja]').forEach(function(o){
+      o.textContent = o.getAttribute('data-' + LANG);
+    });
+    updateHelper();
+  }
+
+  document.getElementById('lang-toggle').addEventListener('click', function(){
+    LANG = (LANG === 'en') ? 'ja' : 'en';
+    try { localStorage.setItem('ai-osusume-lang', LANG); } catch (e) {}
+    applyLang();
+  });
+
+  applyLang();
 </script>
 </body>
 </html>
